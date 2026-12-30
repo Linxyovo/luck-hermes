@@ -1,0 +1,854 @@
+/* Weekly editor controls & custom dropdowns (Light Swiss-Industrial theme) */
+.planner .baselineTop,
+.planner .templateRow {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.planner .templateRow {
+  padding-top: 11px;
+  margin-top: 11px;
+  border-top: 1px solid #e6e8ec;
+}
+
+.planner .baseline .choice,
+.weekModal .choice {
+  font:
+    13px 'Segoe UI',
+    'Microsoft YaHei UI',
+    sans-serif;
+  border-color: #d6dae0;
+  color: #111315;
+  background: #ffffff;
+}
+
+.planner .dayCard {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 9px;
+  min-width: 0;
+  background: #fafafb;
+}
+
+.planner .weekGrid {
+  align-items: stretch;
+  gap: 7px;
+}
+
+.planner .dayHead {
+  min-height: 24px;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+
+.planner .dayCard .mode {
+  font-size: 12px;
+  height: 24px;
+  border: 1px solid #d6dae0;
+  border-radius: 5px;
+  max-width: 100%;
+  padding: 0 7px;
+  background: #ffffff;
+  color: #111315;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.planner .mode.inventory {
+  background: #fef3c7;
+  border-color: #fcd34d;
+  color: #92400e;
+}
+
+.planner .mode.weekend {
+  background: #e0f2fe;
+  border-color: #bae6fd;
+  color: #0369a1;
+}
+
+.planner .mode.holiday {
+  background: #ede9fe;
+  border-color: #c4b5fd;
+  color: #5b21b6;
+}
+
+.planner .mode.closed {
+  background: #fff0f3;
+  border-color: #fecdd3;
+  color: #be123c;
+}
+
+.planner .day-closed {
+  background: #fff8f9;
+  border-color: #fecdd3;
+}
+
+.planner .day-holiday {
+  border-color: #c4b5fd;
+}
+
+.closedDay {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 0;
+  color: #be123c;
+}
+
+.closedDay b {
+  font-size: 15px;
+}
+
+.closedDay small {
+  font: 12px var(--mono);
+  color: #e11d48;
+}
+
+.dayTimesWrap {
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 10px 0 0;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #e6e8ec;
+  gap: 5px;
+}
+
+.planner .dayCard .dayTimes {
+  display: block;
+  margin: 0;
+  padding: 0;
+  height: auto;
+  width: 100%;
+  text-align: left;
+  border-radius: 0;
+  border: 0;
+  background: none;
+}
+
+.planner .dayTimes span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 600 13.5px var(--mono);
+  color: #111315;
+}
+
+.planner .dayTimes .timeMain {
+  justify-content: flex-start;
+  gap: 5px;
+}
+
+.planner .timeBadge {
+  font: 600 10px 'Microsoft YaHei UI', sans-serif;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-style: normal;
+}
+
+.planner .dayShiftRow {
+  min-height: 16px;
+  gap: 4px;
+  align-items: flex-start;
+  flex-direction: column;
+}
+
+.planner .dayShiftRow small {
+  font: 11px var(--mono);
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.planner .dayCard .resetTimeBtn {
+  height: 17px;
+  font-size: 10px;
+  padding: 0 5px;
+  background: #f1f3f6;
+  color: #111315;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.planner .dayTimes .lucide {
+  width: 13px;
+  color: #64748b;
+}
+
+.dayFoot {
+  margin-top: auto;
+  padding-top: 8px;
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+}
+
+.planner .dayCard .launchToggle {
+  margin-top: 0;
+  width: 100%;
+}
+
+.mondayFoot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+}
+
+.autoTargetChip {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 9px;
+  border: 1px solid #e6e8ec;
+  border-radius: 7px;
+  background: #f6f7f9;
+  color: #111315;
+  font: 600 12px var(--mono);
+  white-space: nowrap;
+}
+
+.dayStaffingRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.planner .dayCard .staffingChoice {
+  flex: 1;
+  min-width: 0;
+  height: 23px;
+  font-size: 11px;
+  padding: 0 4px;
+  border: 1px solid #d6dae0;
+  background: #ffffff;
+  color: #272d35;
+}
+
+.planner .dayCard .staffingChoice.day_relay {
+  border-color: #111315;
+  background: #111315;
+  color: #ffffff;
+}
+
+.curveBadge {
+  flex-shrink: 0;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: #dcfce7;
+  color: #166534;
+  font: 600 10px 'Microsoft YaHei UI', sans-serif;
+  font-style: normal;
+}
+
+.policyCollapseWrap {
+  display: grid;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid #e6e8ec;
+  border-radius: 12px;
+  background: #fafafb;
+}
+
+.planner .policyCollapseToggle {
+  justify-content: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.planner .policyCollapseToggle em {
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: #64748b;
+  background: transparent;
+  padding: 0;
+}
+
+.scenarioHead,
+.scenarioMeta {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cupsSourceBadge {
+  padding: 2px 7px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid #e6e8ec;
+  background: #f6f7f9;
+  color: #475569;
+}
+
+.cupsSourceBadge.measured {
+  border-color: #86efac;
+  background: #dcfce7;
+  color: #166534;
+}
+
+.cupsSourceBadge.manual {
+  border-color: #fcd34d;
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.cupsInputLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  color: #424b56;
+}
+
+.cupsInputLabel input {
+  width: 64px;
+  height: 26px;
+  padding: 0 5px;
+  font: 12px var(--mono);
+  text-align: center;
+}
+
+.resetCupsBtn {
+  height: 25px;
+  padding: 0 7px;
+  font-size: 11px;
+}
+
+.dailyCupsCell {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #111315;
+  white-space: nowrap;
+}
+
+.mondayFoot .launchToggle {
+  flex: none;
+  height: 24px;
+  margin: 0;
+  min-width: 0;
+  white-space: normal;
+}
+
+.mondayFoot .delta {
+  width: auto !important;
+  flex-shrink: 0;
+  padding: 2px 4px !important;
+  font-size: 10px;
+}
+
+.planner .changed em,
+.delta {
+  background: #e0f2fe;
+  color: #0369a1;
+  font: 600 11px var(--mono);
+  border-radius: 5px;
+}
+
+.planner .dayCard .delta {
+  width: 100%;
+  padding: 3px 6px;
+  text-align: center;
+}
+
+.planner .dayCard .lower {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.factorInline {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.factorInline label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #5b21b6;
+}
+
+.factorInline input {
+  width: 52px;
+  height: 22px;
+  font-size: 12px;
+  padding: 0 3px;
+  text-align: center;
+}
+
+.factorInline small {
+  font: 600 11px var(--mono);
+  color: #5b21b6;
+}
+
+.footNote {
+  font: 11px var(--mono);
+  color: #64748b;
+}
+
+/* Dual-mode target switcher */
+.targetDual {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.segSwitch {
+  display: inline-flex;
+  background: #f3f5f7;
+  border: 1px solid #e6e8ec;
+  border-radius: 7px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.planner .segSwitch button {
+  height: 23px;
+  border: 0;
+  background: transparent;
+  color: #424b56;
+  font-size: 11px;
+  padding: 0 8px;
+  border-radius: 5px;
+}
+
+.planner .segSwitch button.on {
+  background: #111315;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.planner .options .sep {
+  margin: 0 1px;
+  color: #94a3b8;
+}
+
+.planner .options .deltaInput {
+  width: 50px;
+}
+
+.targetHint {
+  font: 11px var(--mono);
+  color: #64748b;
+}
+
+/* Streaming progress bar */
+.pullBar {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #fafafb;
+  border: 1px solid #e6e8ec;
+  transition: all 0.2s ease;
+}
+
+.pullBar.done {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+}
+
+.pullBar.error {
+  border-color: #fecdd3;
+  background: #fff0f3;
+}
+
+.pullBarHead {
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+
+.pullStep {
+  color: #111315;
+  font-weight: 500;
+}
+
+.pullBar.done .pullStep {
+  color: #166534;
+}
+
+.pullBar.error .pullStep {
+  color: #be123c;
+}
+
+.pullMeta {
+  gap: 10px;
+  color: #64748b;
+}
+
+.pullMeta .mono {
+  font: 12px var(--mono);
+}
+
+.pullTrack {
+  height: 4px;
+  border-radius: 999px;
+  background: #eceef1;
+  overflow: hidden;
+}
+
+.pullFill {
+  height: 100%;
+  border-radius: 999px;
+  background: #111315;
+  transition: width 0.22s ease;
+}
+
+.pullBar.done .pullFill {
+  background: #16a34a;
+}
+
+.pullBar.error .pullFill {
+  background: #e11d48;
+}
+
+.syncDoneBadge {
+  font: 600 11px var(--mono);
+  color: #166534;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  white-space: nowrap;
+}
+
+.holidayLedger {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+  color: #424b56;
+  font-size: 13px;
+}
+
+.holidayLedger b {
+  color: #111315;
+  font: 700 15px var(--mono);
+}
+
+.holidayLedger .estimate,
+.holidayLedger .official {
+  color: #92400e;
+  background: #fef3c7;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.holidayLedger .official {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.capacity {
+  padding: 9px 14px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 9px;
+}
+
+.capacity p {
+  color: #92400e;
+  font-size: 13px;
+}
+
+.weekModal {
+  margin: auto;
+  padding: 22px 24px;
+  width: min(640px, 94vw);
+  max-height: 86vh;
+  overflow: auto;
+  background: #ffffff;
+  border: 1px solid #e6e8ec;
+  border-radius: 14px;
+  box-shadow: 0 22px 64px rgba(17, 19, 21, 0.18);
+  color: #111315;
+}
+
+.weekModal::backdrop {
+  background: rgba(17, 19, 21, 0.35);
+  backdrop-filter: blur(3px);
+}
+
+.weekModal > .between {
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e6e8ec;
+  margin-bottom: 14px;
+}
+
+.weekModal p {
+  margin: 12px 0;
+  font-size: 13px;
+  color: #424b56;
+}
+
+.weekModal .periods,
+.officialRows {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.weekModal .periods input {
+  flex: 1;
+}
+
+.weekModal .modalActions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.weekModal .buffers {
+  border-top: 1px solid #e6e8ec;
+  padding: 15px 0;
+  margin-top: 14px;
+}
+
+.weekModal .bindings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px 18px;
+}
+
+.weekModal label:not(.scaleHours) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  white-space: nowrap;
+  color: #272d35;
+}
+
+.bindings .choice {
+  flex: 1;
+}
+
+.weekModal .scaleHours {
+  border: 1px solid #e6e8ec;
+  background: #fafafb;
+  color: #111315;
+  line-height: 2;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.weekModal input[type='checkbox'] {
+  width: 15px;
+  height: 15px;
+  vertical-align: middle;
+  accent-color: #111315;
+  margin-right: 9px;
+}
+
+.officialRows b {
+  min-width: 86px;
+}
+
+.officialRows input {
+  max-width: 118px;
+}
+
+.planner .stepHead {
+  margin-bottom: 12px;
+}
+
+.planner .dayCard .dayHead {
+  align-items: stretch;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.planner .dayCard .dayDate {
+  flex-direction: row;
+  min-height: 19px;
+}
+
+.planner .dayRestore {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.planner .weekGrid:has(.resetTimeBtn) .dayRestore {
+  min-height: 22px;
+}
+
+@media (max-width: 1279px) {
+  .planner .weekGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .planner .dayCard {
+    padding: 9px 6px;
+  }
+  .planner .dayTimes span {
+    font-size: 13px;
+  }
+  .planner .dayCard .pair {
+    gap: 3px;
+  }
+}
+
+@media (max-width: 1240px) {
+  .planner .targetDual {
+    flex-direction: row;
+    gap: 12px;
+    align-items: center;
+  }
+  .planner .templateRow .actions,
+  .planner .baselineTop .actions {
+    flex-wrap: wrap;
+  }
+}
+
+.planner .choice {
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+
+.planner .choice svg {
+  width: 13px;
+  height: 13px;
+  color: #64748b;
+  flex: none;
+}
+
+.scheduleChoices {
+  position: fixed;
+  z-index: 100;
+  max-height: 248px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #ffffff;
+  padding: 5px;
+  border: 1px solid #d6dae0;
+  border-radius: 10px;
+  box-shadow: 0 14px 36px rgba(17, 19, 21, 0.14);
+}
+
+.scheduleChoices button[role='option'] {
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #272d35;
+  width: 100%;
+  padding: 7px 10px;
+  height: auto;
+  min-height: 32px;
+  justify-content: flex-start;
+  text-align: left;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.scheduleChoices button[role='option']:is([aria-selected='true'], :focus, :hover) {
+  background: #111315;
+  color: #ffffff;
+  outline: none;
+}
+
+.planner .weekPicker {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.planner .weekPicker button {
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+.planner .weekPicker .weekRange {
+  font: 600 13px var(--mono);
+  color: #111315;
+}
+
+.planner .weekPicker button[aria-pressed='true'] {
+  color: #ffffff;
+  background: #111315;
+  border-color: #111315;
+}
+
+.planner .calendarPanel {
+  margin: auto;
+  padding: 0;
+  width: 390px;
+  border: 1px solid #e6e8ec;
+  background: #ffffff;
+  color: #111315;
+  box-shadow: 0 22px 64px rgba(17, 19, 21, 0.18);
+  border-radius: 14px;
+}
+
+.calendarPanel::backdrop {
+  background: rgba(17, 19, 21, 0.3);
+  backdrop-filter: blur(2px);
+}
+
+.calendarPanel > div {
+  padding: 20px;
+}
+
+.planner .calendarPanel .weekLine {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0;
+  height: 38px;
+  padding: 0;
+  align-items: center;
+  text-align: center;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #111315;
+  font: 14px var(--mono);
+}
+
+.planner .calendarPanel button.weekLine:hover {
+  background: #f6f7f9;
+}
+
+.calendarPanel .outside {
+  opacity: 0.45;
+}
+
+.calendarPanel [aria-pressed='true'] {
+  background: #111315 !important;
+  color: #ffffff !important;
+}
+
+.calendarPanel [aria-pressed='true'] .outside {
+  opacity: 0.9;
+}
+
+.calendarPanel .calendarQuick {
+  padding-top: 13px;
+  margin-top: 12px;
+  border-top: 1px solid #e6e8ec;
+}
+
+.calendarPanel .calendarQuick button:last-child {
+  margin-left: auto;
+}

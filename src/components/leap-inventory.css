@@ -1,0 +1,1304 @@
+/* LEAP inventory sync workspace + collapsible Drive fallback (Light theme) */
+.ivVersionPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border: 1px solid #e6e8ec;
+  border-radius: 99px;
+  background: #f6f7f9;
+  color: #475569;
+  font: 11px var(--mono);
+  white-space: nowrap;
+}
+
+.ivVersionPill i {
+  width: 6px;
+  height: 6px;
+  border: 0;
+  border-radius: 50%;
+  background: #16a34a;
+}
+
+.leapTitleRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.leapStepIndex,
+.ivStepIndex {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #111315;
+  border: 1px solid #111315;
+  color: #ffffff;
+  font: 700 13px/1 'Segoe UI', 'Microsoft YaHei UI', sans-serif;
+}
+
+.ivStepIndex.secondary {
+  background: #f1f3f6;
+  border-color: #d6dae0;
+  color: #424b56;
+}
+
+.leapMainTag {
+  padding: 2px 8px;
+  border: 1px solid #e6e8ec;
+  border-radius: 99px;
+  background: #f1f3f6;
+  color: #111315;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.iv .leapTitle h2 {
+  margin: 0;
+  color: #111315;
+  font-size: 18.5px;
+  letter-spacing: -0.01em;
+  white-space: normal;
+}
+
+.leapTitle p {
+  margin: 5px 0 0 34px;
+  color: #64748b;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.iv .leapPanel button.leapAuthGo {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid #fcd34d;
+  border-radius: 99px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.iv .leapPanel button.leapAuthGo:hover:enabled {
+  background: #fde68a;
+  border-color: #f59e0b;
+}
+
+.leapLogCard.collapsed .leapLogHead {
+  border-bottom: 0;
+}
+
+.iv .leapPanel button.leapLogToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 26px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: #424b56;
+  font: 12px var(--mono);
+}
+
+.iv .leapPanel button.leapLogToggle:hover:enabled {
+  color: #111315;
+}
+
+.iv .leapPanel button.leapLogToggle .lucide {
+  width: 14px;
+  height: 14px;
+  color: #111315;
+}
+
+.leapLogHead > button.leapClear {
+  margin-left: auto;
+}
+
+.leapPanel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 18px 20px;
+  border: 1px solid #e6e8ec;
+  border-radius: 12px;
+  background: #ffffff;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.leapPanel *,
+.ivDriveFallback * {
+  min-width: 0;
+}
+
+.leapHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.leapTitle {
+  min-width: 0;
+  flex: 1 1 330px;
+}
+
+.leapEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #64748b;
+  font: 600 11px var(--mono);
+  letter-spacing: 1.2px;
+}
+
+.leapEyebrow svg {
+  width: 14px;
+  height: 14px;
+}
+
+.leapReadiness {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 7px;
+  flex: 1 1 310px;
+}
+
+.leapBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid #e6e8ec;
+  border-radius: 99px;
+  background: #fafafb;
+  color: #424b56;
+  font: 11.5px var(--mono);
+  white-space: nowrap;
+}
+
+.leapBadge i {
+  width: 7px;
+  height: 7px;
+  border: 0;
+  border-radius: 50%;
+  background: #94a3b8;
+  flex-shrink: 0;
+}
+
+.leapBadge.ok {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.leapBadge.ok i {
+  background: #16a34a;
+}
+
+.leapBadge.warn {
+  border-color: #fde68a;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.leapBadge.warn i {
+  background: #d97706;
+}
+
+.leapBadge.bad {
+  border-color: #fecdd3;
+  background: #fff0f3;
+  color: #be123c;
+}
+
+.leapBadge.bad i {
+  background: #e11d48;
+}
+
+.iv .leapPanel button.leapIconButton {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid #d6dae0;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #424b56;
+}
+
+.iv .leapPanel button.leapIconButton .lucide {
+  width: 14px;
+  height: 14px;
+}
+
+.leapControlBar {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  padding: 12px 14px;
+  border: 1px solid #e6e8ec;
+  border-radius: 10px;
+  background: #fafafb;
+}
+
+.leapDateField label,
+.leapModules label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 6px 2px;
+  color: #64748b;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.leapDateField label svg {
+  width: 13px;
+  height: 13px;
+  color: #111315;
+}
+
+.iv .leapPanel .leapDateField input {
+  width: 142px;
+  height: 34px;
+  padding: 0 10px;
+  border-color: #d6dae0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #111315;
+  font: 12.5px var(--mono);
+}
+
+.leapModules {
+  flex: 1 1 285px;
+}
+
+.leapCapsules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.iv .leapPanel .leapCapsules button {
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid #d6dae0;
+  border-radius: 99px;
+  gap: 6px;
+  background: #ffffff;
+  color: #424b56;
+  font-size: 12px;
+}
+
+.iv .leapPanel .leapCapsules button .lucide {
+  width: 14px;
+  height: 14px;
+  color: #64748b;
+}
+
+.iv .leapPanel .leapCapsules button[aria-pressed='true'] {
+  border-color: #111315;
+  background: #111315;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.iv .leapPanel .leapCapsules button[aria-pressed='true'] .lucide {
+  color: #ffffff;
+}
+
+.leapActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+}
+
+.iv .leapPanel button.leapBtn {
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 8px;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.iv .leapPanel button.leapBtn .lucide {
+  width: 14px;
+  height: 14px;
+}
+
+.iv .leapPanel button.leapBtn.dry {
+  border-color: #111315;
+  background: #ffffff;
+  color: #111315;
+}
+
+.iv .leapPanel button.leapBtn.dry:hover:enabled {
+  background: #f6f7f9;
+}
+
+.iv .leapPanel button.leapBtn.apply {
+  border: 1px solid #111315;
+  background: #111315;
+  color: #ffffff;
+}
+
+.iv .leapPanel button.leapBtn.apply:hover:enabled {
+  background: #272d35;
+  border-color: #272d35;
+  color: #ffffff;
+}
+
+.iv .leapPanel button.leapBtn.cancel {
+  border-color: #fecdd3;
+  background: #fff0f3;
+  color: #be123c;
+}
+
+.leapProgressCard {
+  padding: 10px 13px;
+  border: 1px solid #e6e8ec;
+  border-radius: 10px;
+  background: #fafafb;
+}
+
+.leapProgressTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.leapProgressStep {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: #111315;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.leapProgressStep svg {
+  width: 14px;
+  height: 14px;
+  color: #111315;
+}
+
+.leapProgressStep small {
+  color: #64748b;
+  font: 11px var(--mono);
+  font-weight: 400;
+}
+
+.leapProgressTop strong {
+  color: #111315;
+  font: 700 14.5px var(--mono);
+}
+
+.leapRail {
+  height: 5px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #eceef1;
+}
+
+.leapRail > div {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #111315;
+  transition: width 0.3s;
+}
+
+.leapProgressCard.running .leapRail > div:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.45), transparent 65%);
+  animation: leapFlow 1.8s linear infinite;
+}
+
+@keyframes leapFlow {
+  from {
+    transform: translateX(-80%);
+  }
+  to {
+    transform: translateX(80%);
+  }
+}
+
+.leapProgressCard.failed {
+  background: #fff8f9;
+  border-color: #fecdd3;
+}
+
+.leapProgressCard.failed :is(strong, .leapProgressStep, svg) {
+  color: #be123c;
+}
+
+.leapProgressCard.failed .leapRail {
+  background: #ffe4e6;
+}
+
+.leapProgressCard.failed .leapRail > div {
+  transition: none;
+  background: #e11d48;
+}
+
+.leapError,
+.leapProgressStep {
+  overflow-wrap: anywhere;
+}
+
+.leapError {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  border: 1px solid #fecdd3;
+  border-radius: 8px;
+  background: #fff0f3;
+  color: #be123c;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.leapError svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.leapConflictCard {
+  overflow: hidden;
+  border: 1px solid #fde68a;
+  border-radius: 10px;
+  background: #fffdf5;
+  min-width: 0;
+}
+
+.leapConflictHead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 11px;
+  background: #fef3c7;
+}
+
+.leapConflictCard.open .leapConflictHead {
+  border-bottom: 1px solid #fde68a;
+}
+
+.iv .leapPanel button.leapConflictToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: #92400e;
+  font: 600 12px var(--mono);
+}
+
+.iv .leapPanel button.leapConflictToggle .lucide {
+  width: 14px;
+  height: 14px;
+  color: #d97706;
+}
+
+.iv .leapPanel button.leapConflictApply {
+  height: 28px;
+  margin-left: auto;
+  padding: 0 10px;
+  border: 1px solid #d97706;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #92400e;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.iv .leapPanel button.leapConflictApply:hover:enabled {
+  background: #fef3c7;
+}
+
+.leapConflictList {
+  display: grid;
+  gap: 8px;
+  padding: 9px 11px;
+}
+
+.leapConflictItem {
+  display: grid;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+  background: #ffffff;
+  min-width: 0;
+}
+
+.leapConflictTop {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: 11.5px;
+  color: #424b56;
+  overflow-wrap: anywhere;
+}
+
+.leapConflictCheck {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.leapConflictCheck input {
+  width: 14px;
+  height: 14px;
+  accent-color: #111315;
+}
+
+.leapConflictTag {
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid #fecdd3;
+  background: #fff0f3;
+  color: #be123c;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.leapConflictMeta b {
+  color: #92400e;
+  font-family: var(--mono);
+}
+
+.leapConflictPrep {
+  color: #111315;
+  font-weight: 500;
+}
+
+.leapConflictDoc {
+  color: #64748b;
+  font: 11px var(--mono);
+}
+
+.leapConflictCands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.leapConflictChip {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  max-width: 100%;
+  padding: 3px 7px;
+  border: 1px solid #fcd34d;
+  border-radius: 6px;
+  background: #fffbeb;
+  color: #78350f;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.leapConflictChip.auto {
+  border-color: #bae6fd;
+  background: #f0f9ff;
+  color: #075985;
+}
+
+.leapConflictChip b {
+  font: 700 11px var(--mono);
+  color: #92400e;
+}
+
+.leapConflictChip.auto b {
+  color: #0369a1;
+}
+
+.leapConflictChip em {
+  font-style: normal;
+  color: #64748b;
+}
+
+.leapSummary {
+  padding: 13px 14px;
+  border: 1px solid #e6e8ec;
+  border-radius: 10px;
+  background: #fafafb;
+}
+
+.leapSummaryHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.iv .leapSummaryHead h3,
+.iv .leapLogHead h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: #111315;
+  font-size: 13.5px;
+  font-weight: 650;
+}
+
+.leapSummaryHead h3 svg,
+.leapLogHead h3 svg {
+  width: 15px;
+  height: 15px;
+  color: #111315;
+}
+
+.leapModeTag {
+  padding: 3px 8px;
+  border: 1px solid #e6e8ec;
+  border-radius: 99px;
+  background: #ffffff;
+  color: #424b56;
+  font: 11px var(--mono);
+}
+
+.leapEmptySummary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 11px;
+  padding: 12px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.leapEmptySummary svg {
+  width: 15px;
+  height: 15px;
+  color: #111315;
+  flex-shrink: 0;
+}
+
+.leapCounts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 11px;
+}
+
+.leapCountCard {
+  display: grid;
+  gap: 2px;
+  padding: 9px 12px;
+  border: 1px solid #e6e8ec;
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+.leapCountCard span {
+  color: #64748b;
+  font-size: 11.5px;
+}
+
+.leapCountCard strong {
+  color: #111315;
+  font: 700 23px/1.2 var(--mono);
+  letter-spacing: -0.5px;
+}
+
+.leapCountCard small {
+  color: #64748b;
+  font: 10.5px var(--mono);
+}
+
+.leapWash {
+  margin-top: 10px;
+  padding: 0 12px;
+  background: #ffffff;
+  border: 1px solid #e6e8ec;
+  border-radius: 10px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.leapWashRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.1fr 1fr;
+  gap: 5px 10px;
+  padding: 9px 0;
+  align-items: center;
+  color: #272d35;
+  overflow-wrap: anywhere;
+}
+
+.leapWashRow + .leapWashRow {
+  border-top: 1px solid #f1f3f6;
+}
+
+.leapWashRow b {
+  color: #15803d;
+  font-weight: 700;
+}
+
+.leapWashHead,
+.leapWashRow small {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.leapWashRow small {
+  grid-column: 1 / -1;
+}
+
+.leapSummaryGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 11px;
+}
+
+.leapSummaryBlock {
+  min-width: 0;
+}
+
+.leapMetrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.leapMetrics span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border: 1px solid #e6e8ec;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #64748b;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.leapMetrics b {
+  color: #111315;
+  font: 700 12px var(--mono);
+}
+
+.leapPendingTitle {
+  margin: 10px 0 6px;
+  color: #64748b;
+  font-size: 11.5px;
+}
+
+.leapPending {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.leapChip {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  max-width: 100%;
+  padding: 4px 8px;
+  border: 1px solid #fcd34d;
+  border-radius: 6px;
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 11px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.leapChip b {
+  font: 700 11px var(--mono);
+  color: #92400e;
+}
+
+.leapChip em {
+  font-style: normal;
+  color: #78350f;
+}
+
+.leapAllMatched {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border: 1px solid #bbf7d0;
+  border-radius: 6px;
+  background: #f0fdf4;
+  color: #166534;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.leapAllMatched svg {
+  width: 14px;
+  height: 14px;
+}
+
+.leapSnapshots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.leapSnapshot {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 11px;
+  border: 1px solid #e6e8ec;
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+.leapSnapshot span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #424b56;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.leapSnapshot span svg {
+  width: 13px;
+  height: 13px;
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.leapSnapshot b {
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.leapSnapshot small {
+  color: #64748b;
+  font: 10.5px/1.45 var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.leapSnapshot.ok {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+}
+
+.leapSnapshot.ok b {
+  color: #166534;
+}
+
+.leapSnapshot.neutral {
+  border-color: #e6e8ec;
+  background: #f6f7f9;
+}
+
+.leapSnapshot.neutral b {
+  color: #424b56;
+}
+
+.leapSnapshot.bad {
+  border-color: #fecdd3;
+  background: #fff0f3;
+}
+
+.leapSnapshot.bad b {
+  color: #be123c;
+}
+
+.leapLogCard {
+  overflow: hidden;
+  border: 1px solid #e6e8ec;
+  border-radius: 10px;
+  background: #fafafb;
+}
+
+.leapLogHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border-bottom: 1px solid #e6e8ec;
+  background: #ffffff;
+}
+
+.leapLogHead > span {
+  margin-left: auto;
+  color: #64748b;
+  font: 10.5px var(--mono);
+}
+
+.iv .leapPanel button.leapClear {
+  height: 25px;
+  padding: 0 7px;
+  border: 0;
+  gap: 4px;
+  background: transparent;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.iv .leapPanel button.leapClear .lucide {
+  width: 12px;
+  height: 12px;
+}
+
+.leapLogs {
+  max-height: 112px;
+  overflow: auto;
+  padding: 8px 11px;
+  color: #272d35;
+  font: 11px/1.75 var(--mono);
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.leapLogs > div {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 7px;
+  overflow-wrap: anywhere;
+}
+
+.leapLogs time {
+  color: #94a3b8;
+}
+
+.leapLogs .ok span {
+  color: #15803d;
+}
+
+.leapLogs .err span {
+  color: #be123c;
+}
+
+.leapMuted {
+  color: #64748b;
+}
+
+.leapModalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(17, 19, 21, 0.35);
+  backdrop-filter: blur(3px);
+}
+
+.leapModal {
+  width: min(540px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+  padding: 23px 24px 20px;
+  border: 1px solid #e6e8ec;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 22px 64px rgba(17, 19, 21, 0.18);
+  color: #111315;
+}
+
+.leapModalIcon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 12px;
+  border: 1px solid #e6e8ec;
+  border-radius: 10px;
+  background: #f6f7f9;
+  color: #111315;
+}
+
+.leapModalIcon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.leapModal h3 {
+  margin: 0 0 7px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #111315;
+}
+
+.leapModal p {
+  margin: 0 0 11px;
+  color: #424b56;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.leapModal p b {
+  color: #111315;
+  font-family: var(--mono);
+  font-weight: 600;
+}
+
+.leapModal ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 11px 12px 11px 28px;
+  border: 1px solid #e6e8ec;
+  border-radius: 9px;
+  background: #fafafb;
+  color: #272d35;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.leapModalActions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 17px;
+}
+
+.iv .leapModalActions button {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 12.5px;
+}
+
+.iv .leapModalActions button.primary {
+  height: 36px;
+  padding: 0 16px;
+  font-size: 12.5px;
+  border-radius: 8px;
+}
+
+/* Collapsible Drive fallback strip */
+.iv .ivDriveFallback {
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #e6e8ec;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.ivDriveHead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #ffffff;
+}
+
+.ivDriveLead {
+  display: flex;
+  align-items: center;
+  flex: 1 1 320px;
+  gap: 10px;
+}
+
+.ivDriveIcon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 1px solid #e6e8ec;
+  border-radius: 9px;
+  background: #f6f7f9;
+  color: #111315;
+}
+
+.ivDriveIcon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.iv .ivDriveLead h2 {
+  margin: 0;
+  color: #111315;
+  font-size: 15px;
+  white-space: normal;
+}
+
+.ivDriveLead p {
+  margin: 2px 0 0;
+  color: #64748b;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.ivDriveMeta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.ivPendingBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid #fcd34d;
+  border-radius: 99px;
+  background: #fef3c7;
+  color: #92400e;
+  font: 600 11.5px var(--mono);
+  white-space: nowrap;
+}
+
+.ivPendingBadge svg {
+  width: 13px;
+  height: 13px;
+}
+
+.ivDateBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid #e6e8ec;
+  border-radius: 99px;
+  background: #f6f7f9;
+  color: #111315;
+  font: 600 11.5px var(--mono);
+  white-space: nowrap;
+}
+
+.ivDateBadge svg {
+  width: 13px;
+  height: 13px;
+  color: #64748b;
+}
+
+.ivDriveMount {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #64748b;
+  font: 11px var(--mono);
+  white-space: nowrap;
+}
+
+.ivDriveMount i,
+.ivBoot i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d97706;
+}
+
+.ivDriveMount i.up {
+  background: #16a34a;
+}
+
+.iv .ivDriveFallback button.ivHeaderScan {
+  height: 28px;
+  padding: 0 9px;
+  border-color: #111315;
+  border-radius: 7px;
+  gap: 5px;
+  background: #111315;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.iv .ivDriveFallback button.ivHeaderScan .lucide {
+  width: 13px;
+  height: 13px;
+}
+
+.iv .ivDriveFallback button.ivDriveToggle,
+.iv .ivDriveFallback button.ivDrivePath {
+  height: 28px;
+  padding: 0 9px;
+  border-color: #d6dae0;
+  border-radius: 7px;
+  gap: 4px;
+  background: #ffffff;
+  color: #424b56;
+  font-size: 11.5px;
+}
+
+.iv .ivDriveFallback button.ivDrivePath {
+  width: 28px;
+  padding: 0;
+}
+
+.iv .ivDriveFallback button.ivDriveToggle .lucide,
+.iv .ivDriveFallback button.ivDrivePath .lucide {
+  width: 13px;
+  height: 13px;
+}
+
+.ivDriveBody {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 16px 16px;
+  border-top: 1px solid #e6e8ec;
+  background: #fafafb;
+  min-width: 0;
+}
+
+.ivDriveBody > .ivBox {
+  margin: 0;
+}
+
+@media (max-width: 1120px) {
+  .leapSummaryGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .leapCounts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .leapActions {
+    margin-left: 0;
+  }
+}

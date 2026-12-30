@@ -1,0 +1,1021 @@
+.miniPage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: #111315;
+  font-size: 13px;
+  min-width: 0;
+}
+
+.miniPage * {
+  min-width: 0;
+}
+
+.miniHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.miniTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.miniTitleGroup h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #111315;
+}
+
+.miniTabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background: #f3f5f7;
+  flex-wrap: wrap;
+}
+
+.miniTabs button {
+  border: 0;
+  background: transparent;
+  color: #424b56;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.miniTabs button.active {
+  background: #111315;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.miniTabs button em {
+  font-style: normal;
+  font-size: 11px;
+  font-family: var(--mono);
+  padding: 0 5px;
+  border-radius: 99px;
+  background: #e11d48;
+  color: #ffffff;
+}
+
+.miniDotRed {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e11d48;
+  display: inline-block;
+}
+
+.miniHeadActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.miniBody {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.miniCard {
+  background: #ffffff;
+  border: 1px solid #e6e8ec;
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.miniGuideCard {
+  background: #ffffff;
+  border: 1px solid #e6e8ec;
+  border-radius: 12px;
+  padding: 28px 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.miniGuideCard > svg {
+  width: 24px;
+  height: 24px;
+  color: #111315;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.miniGuideCard h2 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: #111315;
+}
+
+.miniGuideCard p {
+  margin: 0 0 14px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.miniIssuerBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.miniIssuerLeft,
+.miniIssuerRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.miniNoteInput {
+  width: 170px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid #d6dae0;
+  border-radius: 8px;
+  background: #fafafb;
+  color: #111315;
+  font-size: 12.5px;
+}
+
+.miniSeg {
+  display: inline-flex;
+  align-items: center;
+  background: #f3f5f7;
+  padding: 2px;
+  border-radius: 8px;
+  gap: 2px;
+}
+
+.miniSeg button {
+  border: 0;
+  background: transparent;
+  color: #424b56;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.miniSeg button[aria-pressed='true'] {
+  background: #111315;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.miniLamp {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  background: #94a3b8;
+}
+
+.miniLamp.ok {
+  background: #16a34a;
+}
+
+.miniLamp.bad {
+  background: #e11d48;
+}
+
+.miniFreshBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid #111315;
+  background: #fafafb;
+  flex-wrap: wrap;
+}
+
+.miniFreshCode {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.miniFreshCode strong {
+  font-family: var(--mono);
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  color: #111315;
+}
+
+.miniFreshCode small {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.miniFreshActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.miniSectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.miniSubHead {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e6e8ec;
+}
+
+.miniSectionHead h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #111315;
+}
+
+.miniSectionHead h2 em {
+  font-style: normal;
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.miniBulkActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.miniSelectedCount {
+  font-size: 12px;
+  color: #64748b;
+  font-family: var(--mono);
+}
+
+.miniDangerBtn {
+  border-color: #fda4af;
+  color: #be123c;
+  background: #ffffff;
+}
+
+.miniDangerSolid {
+  background: #e11d48 !important;
+  border-color: #e11d48 !important;
+  color: #ffffff !important;
+}
+
+.miniTableWrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e6e8ec;
+  border-radius: 9px;
+}
+
+.miniTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  background: #ffffff;
+}
+
+.miniTable th,
+.miniTable td {
+  padding: 9px 10px;
+  text-align: left;
+  border-bottom: 1px solid #f1f3f6;
+  vertical-align: middle;
+}
+
+.miniTable th {
+  background: #fafafb;
+  color: #64748b;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.miniTable tr:last-child td {
+  border-bottom: 0;
+}
+
+.miniTable tr.isRevoked td {
+  background: #fafafa;
+  color: #64748b;
+}
+
+.miniTable tr.isOverridden td:first-child {
+  box-shadow: inset 2px 0 0 #e11d48;
+}
+
+.miniTable .colCheck {
+  width: 34px;
+  text-align: center;
+}
+
+.miniTable .colCheck input {
+  width: 15px;
+  height: 15px;
+  accent-color: #111315;
+  cursor: pointer;
+}
+
+.miniTable .colOps {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.miniEmptyCell {
+  text-align: center !important;
+  padding: 24px 12px !important;
+  color: #94a3b8;
+}
+
+.fontStrong {
+  font-weight: 600;
+  color: #111315;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.miniPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.miniPill.ok {
+  background: #ecfdf5;
+  color: #15803d;
+}
+
+.miniPill.red {
+  background: #fff0f3;
+  color: #e11d48;
+}
+
+.miniPill.neutral {
+  background: #f1f3f6;
+  color: #424b56;
+}
+
+.miniRowBtns {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.miniBtnSubtle,
+.miniBtnWarn,
+.miniBtnSm {
+  height: 28px;
+  padding: 0 9px;
+  font-size: 11.5px;
+  border-radius: 6px;
+}
+
+.miniBtnWarn {
+  border-color: #fecdd3;
+  color: #be123c;
+  background: #ffffff;
+}
+
+/* Tab 2: Recipes */
+.miniRecipeToolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.miniCatPills,
+.miniRecipeControls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.miniCatPills button {
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 99px;
+  font-size: 12px;
+  border: 1px solid #e6e8ec;
+  background: #ffffff;
+  color: #424b56;
+}
+
+.miniCatPills button[aria-pressed='true'] {
+  background: #111315;
+  border-color: #111315;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.miniSearchBox {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  height: 32px;
+  border-radius: 99px;
+  background: #f6f7f9;
+  border: 1px solid #e6e8ec;
+  width: 220px;
+}
+
+.miniSearchBox svg {
+  width: 14px;
+  height: 14px;
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.miniSearchBox input {
+  border: 0;
+  background: transparent;
+  outline: none;
+  flex: 1;
+  font-size: 12.5px;
+  color: #111315;
+}
+
+.miniTogglePill {
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 99px;
+  font-size: 12px;
+  border: 1px solid #e6e8ec;
+  background: #ffffff;
+  color: #424b56;
+}
+
+.miniTogglePill.on {
+  border-color: #e11d48;
+  background: #fff0f3;
+  color: #e11d48;
+  font-weight: 600;
+}
+
+.miniStatsText {
+  margin-left: auto;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.miniDrinkCell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.miniRecipeCell {
+  cursor: pointer;
+  max-width: 260px;
+  line-height: 1.5;
+}
+
+.miniRecipeCell:hover {
+  background: #fafafb;
+}
+
+.miniRecipeCell .muted {
+  color: #94a3b8;
+}
+
+.miniCellEditor {
+  width: 100%;
+  min-width: 150px;
+  padding: 6px 8px;
+  border: 1px solid #111315;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #111315;
+  font-size: 12px;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.miniAlert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+}
+
+.miniAlert.bad {
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #be123c;
+}
+
+/* Tabs 3-5: Forms & Lists */
+.miniSwitch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  color: #424b56;
+  padding: 0;
+  font-size: 12.5px;
+}
+
+.miniSwitch i {
+  width: 32px;
+  height: 18px;
+  border-radius: 99px;
+  background: #cbd5e1;
+  padding: 3px;
+  display: block;
+}
+
+.miniSwitch i::after {
+  content: '';
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.miniSwitch.on i {
+  background: #e11d48;
+}
+
+.miniSwitch.on i::after {
+  transform: translateX(14px);
+}
+
+.miniEmForm,
+.miniOpsList,
+.miniPresetList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.miniFormRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.miniFormRow label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.miniFormRow .grow,
+.miniPresetRow .grow {
+  flex: 1 1 180px;
+}
+
+.miniEmForm input,
+.miniEmForm textarea,
+.miniOpsItem input,
+.miniPresetRow input {
+  padding: 7px 10px;
+  border: 1px solid #d6dae0;
+  border-radius: 7px;
+  background: #fafafb;
+  color: #111315;
+  font-size: 12.5px;
+}
+
+.miniQuickDays {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.miniEmptyBlock {
+  padding: 28px 16px;
+  text-align: center;
+  color: #94a3b8;
+  border: 1px dashed #d6dae0;
+  border-radius: 9px;
+  background: #fafafb;
+}
+
+.miniOpsItem {
+  padding: 12px;
+  border: 1px solid #e6e8ec;
+  border-radius: 9px;
+  background: #fafafb;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.miniPresetGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.miniPresetRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.miniNumField {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.miniNumField input {
+  width: 60px;
+  text-align: right;
+  font-family: var(--mono);
+}
+
+.miniPillBtn {
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  border: 1px solid #d6dae0;
+  background: #ffffff;
+  color: #424b56;
+}
+
+.miniPillBtn.red {
+  border-color: #fda4af;
+  background: #fff0f3;
+  color: #e11d48;
+  font-weight: 600;
+}
+
+.miniIconDanger {
+  color: #be123c !important;
+}
+
+/* Sticky bottom push bar */
+.miniPushBar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  background: #ffffff;
+  border: 1px solid #e6e8ec;
+  border-radius: 12px;
+  box-shadow: 0 -4px 16px rgba(17, 19, 21, 0.04);
+}
+
+.miniPushMeta,
+.miniPushActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.miniFileChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #424b56;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: #f6f7f9;
+  border: 1px solid #e6e8ec;
+}
+
+.miniFileChip svg {
+  width: 14px;
+  height: 14px;
+}
+
+.miniOverlayStat {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.miniReceipt {
+  font-size: 12px;
+  color: #15803d;
+  font-family: var(--mono);
+}
+
+/* Modal Dialog */
+.miniDialog::backdrop {
+  background: rgba(17, 19, 21, 0.35);
+  backdrop-filter: blur(3px);
+}
+
+.miniDialog {
+  margin: auto;
+  width: min(460px, 92vw);
+  padding: 22px;
+  border-radius: 14px;
+  border: 1px solid #e6e8ec;
+  background: #ffffff;
+  color: #111315;
+  box-shadow: 0 20px 60px rgba(17, 19, 21, 0.16);
+}
+
+.miniDialogHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.miniDialogHead h2 {
+  margin: 0;
+  font-size: 17px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.textRed {
+  color: #e11d48;
+}
+
+.miniDialogText {
+  margin: 0 0 10px;
+  line-height: 1.6;
+  font-size: 13px;
+  color: #272d35;
+}
+
+.miniDialogHint {
+  margin: 0 0 16px;
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.55;
+}
+
+.miniDialogActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.miniRenameField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #272d35;
+}
+
+.miniRenameField input {
+  padding: 9px 11px;
+  border: 1px solid #d6dae0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #111315;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.miniRenameField input:focus {
+  outline: none;
+  border-color: #111315;
+}
+
+.miniRenameMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 6px 0 12px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.miniRenameError {
+  color: #e11d48;
+  font-weight: 500;
+}
+
+/* Voice Pack Management */
+.miniVoiceHeadMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.miniVoiceSub {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: #64748b;
+  font-weight: 400;
+}
+
+.miniVoiceDialog {
+  width: min(540px, 94vw);
+}
+
+.miniVoiceSourceRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.miniVoicePicked {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 6px 10px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px dashed #d6dae0;
+  background: #fafafb;
+  font-size: 12.5px;
+  color: #111315;
+}
+
+.miniVoicePlaceholder {
+  color: #94a3b8;
+}
+
+.miniVoiceGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.miniVoiceNormRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 14px 0 12px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid #e6e8ec;
+  background: #fafafb;
+}
+
+.miniVoiceNormNote {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.miniVoiceChecklist {
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #e6e8ec;
+  background: #ffffff;
+  font-size: 12px;
+  color: #424b56;
+}
+
+.miniVoiceChecklist summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #272d35;
+}
+
+.miniVoiceFiles {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.miniVoiceFiles span {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #f6f7f9;
+  border: 1px solid #e6e8ec;
+  font-size: 11px;
+  color: #272d35;
+}
+
+.miniVoiceModalAlert,
+.miniVoiceLastAlert {
+  margin-bottom: 14px;
+}
+
+/* Settings Card additions */
+.miniPathRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.miniPathRow input {
+  flex: 1;
+}
+
+.miniSettingsFoot {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #e6e8ec;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.miniStatusPills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.miniStatusPills span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.miniStatusPills span svg {
+  width: 13px;
+  height: 13px;
+}
+
+.miniStatusPills span.ok {
+  background: #ecfdf5;
+  color: #15803d;
+}
+
+.miniStatusPills span.wait {
+  background: #f3f5f7;
+  color: #64748b;
+}
+
+.miniDirtyTag {
+  font-size: 12px;
+  color: #b45309;
+}
+
+@media (max-width: 1180px) {
+  .miniPresetGrid {
+    grid-template-columns: 1fr;
+  }
+}

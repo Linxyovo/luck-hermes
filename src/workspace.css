@@ -1,0 +1,128 @@
+/* Shared light structural refinements across workspaces */
+.workspace .sync {
+  gap: 14px;
+}
+
+.workspace .sync .hero {
+  display: flex;
+  align-items: center;
+  min-height: 116px;
+  padding: 20px 24px;
+}
+
+.workspace .hero > .relative {
+  display: flex;
+  align-items: center;
+  column-gap: 20px;
+  row-gap: 10px;
+  flex-wrap: wrap;
+  max-width: 78%;
+}
+
+.workspace .hero .mt-3,
+.workspace .hero h2 {
+  margin: 0;
+}
+
+.workspace .hero .flex {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.workspace .syncOrbit {
+  position: absolute;
+  right: 1%;
+  width: 22%;
+  height: 100%;
+  pointer-events: none;
+  color: #cbd5e1;
+}
+
+.workspace .syncOrbit path {
+  transform: scale(0.72);
+  transform-origin: 50% 50%;
+  fill: #e11d48;
+}
+
+.workspace .planner .quotaCheck {
+  display: grid;
+  gap: 12px;
+}
+
+.workspace .quotaCheck :is(.between, .actions) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.workspace .quotaCheck small {
+  display: block;
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.workspace .quotaRow {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(68px, 1fr) minmax(140px, 2fr) 3fr 1.5fr;
+  border-top: 1px solid #e6e8ec;
+  gap: 12px;
+  padding-top: 10px;
+  overflow-wrap: anywhere;
+}
+
+.workspace .quotaRow .choice {
+  width: 100%;
+  min-width: 0;
+  background: #ffffff;
+  border-color: #d6dae0;
+  color: #111315;
+}
+
+.workspace .quotaRow span {
+  font: 13px var(--mono);
+  color: #272d35;
+}
+
+.workspace .quotaRow span b {
+  color: #15803d;
+}
+
+.workspace .quotaRow small {
+  grid-column: span 2;
+}
+
+.workspace .planner .resultHead {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.workspace .resultHead .actions {
+  flex-wrap: wrap;
+}
+
+.scheduleChoices {
+  background: #ffffff;
+  color: #111315;
+  border-color: #d6dae0;
+}
+
+@media (max-width: 1200px) {
+  .workspace .sync .hero {
+    padding: 16px 18px;
+  }
+  .workspace .hero > .relative {
+    max-width: 100%;
+  }
+  .workspace .syncOrbit {
+    display: none;
+  }
+  .workspace .quotaRow {
+    grid-template-columns: 1fr 2fr 3fr;
+  }
+  .workspace .quotaRow :is(small, span:last-child) {
+    grid-column: 3;
+  }
+}

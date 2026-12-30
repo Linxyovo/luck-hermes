@@ -1,0 +1,505 @@
+.lossPanelCard {
+  position: relative;
+  min-width: 0;
+  padding: 16px 18px;
+  overflow: hidden;
+  border: 1px solid #e6e8ec;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.lossPanelCard *,
+.lossPanelCard *::before,
+.lossPanelCard *::after {
+  box-sizing: border-box;
+}
+
+.lossPanelHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.lossPanelTitle {
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.lossEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #64748b;
+  font: 600 10.5px var(--mono);
+  letter-spacing: 1.2px;
+}
+
+.lossEyebrow svg {
+  width: 13px;
+  height: 13px;
+  color: #111315;
+}
+
+.lossPanelCard h2 {
+  margin: 4px 0 3px;
+  color: #111315;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.lossPanelTitle p {
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.lossHeadActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 7px;
+  flex: 0 1 auto;
+}
+
+.lossCheckedAt {
+  color: #64748b;
+  font: 11px var(--mono);
+  white-space: nowrap;
+}
+
+.lossPanelCard button.lossRefresh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px;
+  border: 1px solid #111315;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #111315;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.lossPanelCard button.lossRefresh:hover:enabled {
+  background: #f6f7f9;
+  color: #111315;
+}
+
+.lossPanelCard button.lossRefresh .lucide {
+  width: 14px;
+  height: 14px;
+}
+
+.lossPanelError {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  padding: 7px 10px;
+  border: 1px solid #fecdd3;
+  border-radius: 8px;
+  background: #fff0f3;
+  color: #be123c;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.lossPanelError svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.lossGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.lossCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 138px;
+  padding: 11px 12px;
+  overflow: hidden;
+  border: 1px solid #e6e8ec;
+  border-radius: 10px;
+  background: #fafafb;
+}
+
+.lossCard:before {
+  content: '';
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 2px;
+  background: #cbd5e1;
+}
+
+.lossCard.tone-ok {
+  border-color: #bbf7d0;
+  background: #f7fef9;
+}
+
+.lossCard.tone-ok:before {
+  background: #16a34a;
+}
+
+.lossCard.tone-warn {
+  border-color: #fde68a;
+  background: #fffdf5;
+}
+
+.lossCard.tone-warn:before {
+  background: #d97706;
+}
+
+.lossCard.tone-bad {
+  border-color: #fecdd3;
+  background: #fff8f9;
+}
+
+.lossCard.tone-bad:before {
+  background: #e11d48;
+}
+
+.lossCardTop {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 6px;
+  min-width: 0;
+}
+
+.lossCardIndex {
+  color: #64748b;
+  font: 600 10px var(--mono);
+  letter-spacing: 0.4px;
+}
+
+.lossCard h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  color: #111315;
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+.lossCard h3 svg {
+  width: 13px;
+  height: 13px;
+  color: #424b56;
+  flex-shrink: 0;
+}
+
+.lossLight {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lossLight i {
+  width: 6px;
+  height: 6px;
+  border: 0;
+  border-radius: 50%;
+  background: #94a3b8;
+  flex-shrink: 0;
+}
+
+.tone-ok .lossLight {
+  color: #15803d;
+}
+
+.tone-ok .lossLight i {
+  background: #16a34a;
+}
+
+.tone-warn .lossLight {
+  color: #b45309;
+}
+
+.tone-warn .lossLight i {
+  background: #d97706;
+}
+
+.tone-bad .lossLight {
+  color: #be123c;
+}
+
+.tone-bad .lossLight i {
+  background: #e11d48;
+}
+
+.lossCardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+  min-width: 0;
+  color: #424b56;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.lossSlices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.lossSlices span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2px 3px;
+  padding: 3px 4px;
+  border: 1px solid #d6dae0;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #475569;
+  font: 10.5px var(--mono);
+  text-align: center;
+}
+
+.lossSlices span i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+.lossSlices span b {
+  font-weight: 600;
+}
+
+.lossSlices span.on {
+  border-color: #86efac;
+  background: #dcfce7;
+  color: #166534;
+}
+
+.lossSlices span.on i {
+  background: #16a34a;
+}
+
+.lossPair,
+.lossRowsBadge {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.lossPair span,
+.lossRowsBadge span {
+  padding: 4px 6px;
+  border: 1px solid #e6e8ec;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #475569;
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.lossPair b,
+.lossRowsBadge b {
+  color: #111315;
+  font: 600 11.5px var(--mono);
+}
+
+.lossNote {
+  color: #64748b;
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+
+.lossMissing {
+  color: #be123c;
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.lossMainMeta {
+  color: #475569;
+  font-size: 11px;
+}
+
+.lossMainMeta b {
+  color: #111315;
+  font: 600 11.5px var(--mono);
+}
+
+.lossAmberNote {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  border: 1px solid #fcd34d;
+  border-radius: 6px;
+  background: #fef3c7;
+  color: #92400e;
+  font: 600 11px var(--mono);
+}
+
+.lossAmberNote small {
+  color: #b45309;
+  font: 10px/1.45 var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.lossCloudHint {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 8px 9px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 7px;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.lossCloudHint svg {
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  color: #111315;
+  flex-shrink: 0;
+}
+
+.lossRates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.lossRates > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 4px 6px;
+  border: 1px solid #e6e8ec;
+  border-radius: 6px;
+  background: #ffffff;
+  min-width: 0;
+}
+
+.lossRates span {
+  color: #64748b;
+  font-size: 10px;
+  white-space: normal;
+  line-height: 1.35;
+}
+
+.lossRates b {
+  color: #111315;
+  font: 700 12px var(--mono);
+}
+
+.lossSnapMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lossSnapMeta span {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  color: #64748b;
+  font-size: 10.5px;
+}
+
+.lossSnapMeta b {
+  color: #111315;
+  font: 600 10.5px/1.4 var(--mono);
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.lossReason {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 6px;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 10.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.lossReason small {
+  color: #64748b;
+  font-size: 10px;
+}
+
+.lossFailedText {
+  color: #be123c;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.lossSkeletonLine {
+  height: 8px;
+  width: 88%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #eceef1, #e2e6eb, #eceef1);
+  background-size: 200% 100%;
+  animation: lossSkel 1.8s linear infinite;
+}
+
+.lossSkeletonLine.short {
+  width: 58%;
+}
+
+@keyframes lossSkel {
+  from {
+    background-position: 180% 0;
+  }
+  to {
+    background-position: -20% 0;
+  }
+}
+
+@media (max-width: 1120px) {
+  .lossGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lossCard {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .lossGrid {
+    grid-template-columns: 1fr;
+  }
+}

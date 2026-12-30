@@ -1,0 +1,70 @@
+name: Windows desktop
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test
+      - run: python -B -m unittest discover -s tests -p "test_*.py" -v
+      - run: npm run build
+      - run: node tests/smoke.cjs
+      - run: node tests/inventory-smoke.cjs
+      - run: node tests/layout-health.cjs
+      - run: npm run dist:win
+      - name: Verify NSIS installer and embedded engines
+        run: |
+          $files = @(Get-ChildItem -Path release -Filter '*.exe' -File)
+          if ($files.Count -ne 1 -or $files[0].Name -ne 'Luck-Hermes-v1.0.0-Setup.exe' -or $files[0].Length -lt 1MB) {
+            throw 'Expected one complete v1.0.0 installer'
+          }
+          $expectedEngines = @(
+            'compass_labor_reader.py',
+            'gsheets_auth.py',
+            'inventory_pipeline.py',
+            'inventory_verifier.py',
+            'leap_inventory_engine.py',
+            'leap_reader.py',
+            'loss_resume.py',
+            'loss_status_reader.py',
+            'loss_stopsale_engine.py',
+            'mini_console_engine.py',
+            'ops_calendar_engine.py',
+            'ops_weekly_collector.py',
+            'schedule_solver.py',
+            'sheet_bootstrap.py',
+            'sheet_lock.py',
+            'sku_bootstrap.py',
+            'snapshot_refresher.py'
+          )
+          $actualEngines = @(Get-ChildItem -Path release/win-unpacked/resources/engine -Filter '*.py' -File | Select-Object -ExpandProperty Name | Sort-Object)
+          if ($actualEngines.Count -ne 17) {
+            throw "Expected 17 embedded Python engines, found $($actualEngines.Count)"
+          }
+          foreach ($engine in $expectedEngines) {
+            Get-Item (Join-Path 'release/win-unpacked/resources/engine' $engine) -ErrorAction Stop | Out-Null
+          }
+          Get-Item release/win-unpacked/resources/memory/daily_inventory.md,release/win-unpacked/resources/Hermes-crown.ico -ErrorAction Stop | Out-Null
+          Write-Output $files[0].Name
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Luck-Hermes-v1.0.0-Setup
+          path: release/Luck-Hermes-v1.0.0-Setup.exe
+          if-no-files-found: error

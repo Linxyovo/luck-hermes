@@ -1,0 +1,22 @@
+{
+  "scriptDir": "",
+  "python": "",
+  "chrome": "",
+  "antigravity": "",
+  "overview": "",
+  "loss": "",
+  "orders": "",
+  "storeName": "",
+  "deliveryCycle": "three_per_week",
+  "inventorySheetId": "",
+  "lossSheetId": "",
+  "recipeSheetId": "",
+  "dataWorkDir": "",
+  "gsheetsBinPath": "",
+  "storeRegionKeywords": "",
+  "storeType": "self_operated",
+  "hasFreshFruit": true,
+  "hasSyrupMachine": true,
+  "opsCalendarName": "Store-运营事务",
+  "opsDriveFolderPath": "StoreOps/WeeklyNotices"
+}

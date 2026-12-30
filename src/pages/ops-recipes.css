@@ -1,0 +1,740 @@
+.oarShell {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1520px;
+  margin: 0 auto;
+  color: #111315;
+}
+
+.oarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.oarHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.oarHeaderLeft h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #111315;
+}
+
+.oarSeg {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background: #f1f3f6;
+  border: 1px solid #e6e8ec;
+}
+
+.oarSeg button {
+  height: 30px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #424b56;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.oarSeg button.active {
+  background: #111315;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.oarSeg button .lucide {
+  width: 14px;
+  height: 14px;
+}
+
+.oarHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.oarToolDrawer {
+  border: 1px solid #e6e8ec;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 14px 16px;
+}
+
+.oarToolDrawer .ops {
+  padding: 0;
+  max-width: none;
+}
+
+.oarToolDrawer .opTitle {
+  display: none;
+}
+
+/* Tab 1: Three-column Archive Viewer */
+.oarThreeCol {
+  display: grid;
+  grid-template-columns: minmax(210px, 250px) minmax(0, 1.35fr) minmax(250px, 320px);
+  gap: 14px;
+  align-items: start;
+}
+
+.oarPane {
+  border: 1px solid #e6e8ec;
+  border-radius: 12px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.oarPaneHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 14px;
+  border-bottom: 1px solid #e6e8ec;
+  background: #fafafb;
+  font-size: 13px;
+  font-weight: 600;
+  color: #111315;
+}
+
+.oarSearchBox {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border-bottom: 1px solid #eceef1;
+}
+
+.oarSearchBox .lucide {
+  width: 14px;
+  height: 14px;
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+.oarSearchBox input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: 12.5px;
+  color: #111315;
+  outline: none;
+}
+
+.oarIssueList {
+  display: flex;
+  flex-direction: column;
+  max-height: 540px;
+  overflow-y: auto;
+}
+
+.oarIssueBtn {
+  width: 100%;
+  height: auto;
+  padding: 11px 14px;
+  border: 0;
+  border-bottom: 1px solid #f1f3f6;
+  border-radius: 0;
+  background: #ffffff;
+  color: #111315;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.oarIssueBtn:hover:enabled {
+  background: #fafafb;
+}
+
+.oarIssueBtn.active {
+  background: #111315;
+  color: #ffffff;
+}
+
+.oarIssueBtn.active small {
+  color: #cbd5e1;
+}
+
+.oarIssueRow {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.oarIssueMeta {
+  font-size: 11.5px;
+  color: #64748b;
+}
+
+.oarIssueBtn.active .oarIssueMeta {
+  color: #cbd5e1;
+}
+
+.oarSnippet {
+  font-size: 11.5px;
+  color: #64748b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.oarViewerTools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.oarViewerTools button {
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.oarViewerStage {
+  min-height: 440px;
+  max-height: 560px;
+  overflow: auto;
+  background: #f6f7f9;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 14px;
+}
+
+.oarViewerStage img {
+  display: block;
+  border-radius: 6px;
+  border: 1px solid #e6e8ec;
+  background: #ffffff;
+  max-width: none;
+}
+
+.oarViewerStage img.fitWidth {
+  width: 100%;
+  height: auto;
+}
+
+.oarEmptyBox {
+  margin: auto;
+  padding: 36px 18px;
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.oarSummaryBody {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.oarSummaryBody textarea {
+  width: 100%;
+  min-height: 290px;
+  padding: 10px;
+  border: 1px solid #e6e8ec;
+  border-radius: 8px;
+  background: #fafafb;
+  color: #111315;
+  font-size: 12.5px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.oarSummaryActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.oarSummaryActions button {
+  height: 30px;
+  padding: 0 10px;
+  font-size: 12px;
+  border-radius: 7px;
+}
+
+.oarLinkRecipeBtn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Tab 2: Recipes Matrix */
+.rcpShell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rcpTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rcpCats {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.rcpCats button {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 99px;
+  border: 1px solid #e6e8ec;
+  background: #ffffff;
+  color: #424b56;
+  font-size: 12.5px;
+}
+
+.rcpCats button[aria-pressed='true'] {
+  background: #111315;
+  border-color: #111315;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.rcpTools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rcpSearch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid #e6e8ec;
+  border-radius: 8px;
+  background: #ffffff;
+  min-width: 185px;
+}
+
+.rcpSearch .lucide {
+  width: 14px;
+  height: 14px;
+  color: #94a3b8;
+}
+
+.rcpSearch input {
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 12.5px;
+  color: #111315;
+  width: 145px;
+}
+
+.rcpSearchClear {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #94a3b8;
+}
+
+.rcpDropdownWrap {
+  position: relative;
+}
+
+.rcpDropdownBtn {
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid #e6e8ec;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #111315;
+  font-size: 12.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rcpDropdownBtn .lucide {
+  width: 14px;
+  height: 14px;
+  color: #64748b;
+}
+
+.rcpDropdownMenu {
+  position: absolute;
+  right: 0;
+  top: 36px;
+  z-index: 40;
+  min-width: 126px;
+  padding: 4px;
+  border: 1px solid #e6e8ec;
+  border-radius: 9px;
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(17, 19, 21, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rcpDropdownMenu button {
+  width: 100%;
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #111315;
+  font-size: 12.5px;
+  justify-content: flex-start;
+}
+
+.rcpDropdownMenu button[aria-selected='true'] {
+  background: #111315;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.rcpTableWrap {
+  border: 1px solid #e6e8ec;
+  border-radius: 12px;
+  background: #ffffff;
+  overflow-x: auto;
+}
+
+.rcpTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.rcpTable th {
+  text-align: left;
+  padding: 10px 12px;
+  background: #fafafb;
+  border-bottom: 1px solid #e6e8ec;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rcpTable td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #f1f3f6;
+  color: #111315;
+  vertical-align: middle;
+}
+
+.rcpTable tr:last-child td {
+  border-bottom: 0;
+}
+
+.rcpNameCell strong {
+  display: block;
+  font-weight: 600;
+}
+
+.rcpNameCell small {
+  display: block;
+  font-size: 11.5px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.rcpSpecCell {
+  max-width: 360px;
+  line-height: 1.48;
+}
+
+.rcpDualSpec {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rcpSpecLine {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.rcpSingleSpec {
+  display: inline;
+  word-break: break-word;
+}
+
+.rcpTempTag {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.rcpTempTag.ice {
+  background: #f1f3f6;
+  color: #111315;
+  border: 1px solid #d8dde4;
+}
+
+.rcpTempTag.hot {
+  background: #fff0f3;
+  color: #e11d48;
+  border: 1px solid #fecdd3;
+}
+
+.rcpEmptyCell {
+  text-align: center;
+  padding: 36px 16px !important;
+  color: #64748b !important;
+}
+
+.rcpBadge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rcpBadge.status-new {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.rcpBadge.status-normal {
+  background: #f1f3f6;
+  color: #424b56;
+}
+
+.rcpBadge.status-natural_deplete {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.rcpBadge.status-hard_cut {
+  background: #fff0f3;
+  color: #e11d48;
+}
+
+.rcpRowActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.rcpRowActions button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 6px;
+}
+
+.rcpRowActions button.danger:hover:enabled {
+  color: #e11d48;
+  background: #fff0f3;
+}
+
+/* Recipe Editor Modal */
+.rcpModalMask {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(17, 19, 21, 0.34);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.rcpModalCard {
+  width: min(620px, calc(100vw - 32px));
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid #e6e8ec;
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 20px 48px rgba(17, 19, 21, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rcpModalCard.wide {
+  width: min(780px, calc(100vw - 32px));
+}
+
+.rcpImportMeta {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.rcpImportStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.rcpImportStats > div {
+  padding: 10px 12px;
+  border: 1px solid #e6e8ec;
+  border-radius: 9px;
+  background: #fafafb;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rcpImportStats span {
+  font-size: 11.5px;
+  color: #64748b;
+}
+
+.rcpImportStats strong {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111315;
+}
+
+.rcpImportTableWrap {
+  max-height: 260px;
+  overflow: auto;
+  border: 1px solid #e6e8ec;
+  border-radius: 10px;
+}
+
+.rcpModalHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rcpModalHead h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.rcpFormGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+
+.rcpFormGrid label,
+.rcpStatusField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: #424b56;
+}
+
+.rcpSpan2,
+.rcpStatusField {
+  grid-column: 1 / -1;
+}
+
+.rcpFormGrid input {
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid #d8dde4;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #111315;
+  font-size: 13px;
+}
+
+.rcpStatusSeg {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.rcpStatusSeg button {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 7px;
+  border: 1px solid #e6e8ec;
+  background: #f6f7f9;
+  color: #424b56;
+  font-size: 12.5px;
+}
+
+.rcpStatusSeg button[aria-pressed='true'] {
+  background: #111315;
+  border-color: #111315;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.rcpModalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (max-width: 1180px) {
+  .oarThreeCol {
+    grid-template-columns: minmax(185px, 215px) minmax(0, 1fr) minmax(220px, 260px);
+    gap: 10px;
+  }
+}
+
+@media (max-width: 1020px) {
+  .oarThreeCol {
+    grid-template-columns: 1fr;
+  }
+}

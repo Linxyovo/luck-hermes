@@ -1,0 +1,622 @@
+.ovWrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: calc(100vh - 56px);
+  padding: 22px 26px 24px;
+  background: #ffffff;
+  color: #111315;
+  gap: 16px;
+}
+
+.ovTitleBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ovTitleLeft {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ovTitleLeft h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #111315;
+  line-height: 1.15;
+}
+
+.ovDateText {
+  font-size: 13.5px;
+  color: #64748b;
+  font-weight: 400;
+}
+
+.ovProfilePills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ovProfilePills button {
+  height: 26px;
+  padding: 0 11px;
+  border: 1px solid #e6e8ec;
+  border-radius: 99px;
+  background: #f6f7f9;
+  color: #424b56;
+  font-size: 12px;
+}
+
+.ovProfilePills button[aria-pressed='true'] {
+  border-color: #111315;
+  background: #111315;
+  color: #ffffff;
+}
+
+.ovRefresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid #111315;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #111315;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ovRefresh:hover:enabled {
+  background: #f6f7f9;
+  color: #111315;
+}
+
+.ovRefresh .lucide {
+  width: 14px;
+  height: 14px;
+}
+
+/* 3-Column Symmetric Centerpiece Stage (320px Crown body / 420px outer viewport) */
+.ovStage {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(220px, 310px) minmax(260px, 1fr) minmax(220px, 310px);
+  align-items: center;
+  justify-items: stretch;
+  gap: 24px;
+  padding: 4px 0;
+}
+
+.ovCol {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ovCenter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ovCrownStage {
+  width: 420px;
+  height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ovCrownTarget {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+}
+
+.ovCounter {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  margin-top: -10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ovCounter strong {
+  font-size: 52px;
+  line-height: 1;
+  font-weight: 700;
+  color: #111315;
+  letter-spacing: -0.04em;
+}
+
+.ovCounter span {
+  font-size: 24px;
+  line-height: 1;
+  font-weight: 400;
+  color: #94a3b8;
+}
+
+.ovCounterSub {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: #64748b;
+}
+
+/* Crisp Swiss Hairline Cards with Manual Checkbox & Menu */
+.ovCard {
+  position: relative;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e6e8ec;
+  overflow: visible;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    opacity 0.18s ease;
+}
+
+.ovCard:hover {
+  border-color: #111315;
+  background: #fafafb;
+}
+
+.ovCard.ignored {
+  background: #f8f9fb;
+  border-color: #e6e8ec;
+  opacity: 0.78;
+}
+
+.ovCard.interrupted {
+  border-color: #fecdd3;
+}
+
+.ovCard.interrupted::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2.5px;
+  border-radius: 12px 0 0 12px;
+  background: #e11d48;
+}
+
+.ovCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px 16px 0 18px;
+}
+
+.ovCardTitleBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #111315;
+  min-width: 0;
+  height: auto;
+}
+
+.ovCardTitleBtn:hover:enabled {
+  background: transparent;
+  color: #111315;
+}
+
+.ovCardIcon {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.85;
+  color: #111315;
+  flex-shrink: 0;
+}
+
+.ovCardHeader h3 {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 650;
+  color: #111315;
+  letter-spacing: -0.01em;
+}
+
+.ovCardControls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ovCheckBtn {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ovCheckBtn:hover:enabled {
+  border-color: #111315;
+  background: #f6f7f9;
+}
+
+.ovCheckBtn.checked {
+  border-color: #111315;
+  background: #111315;
+  color: #ffffff;
+}
+
+.ovCheckBtn.checked:hover:enabled {
+  background: #272d35;
+}
+
+.ovCheckBtn .lucide {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2.6;
+}
+
+.ovMenuWrap {
+  position: relative;
+}
+
+.ovMoreBtn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ovMoreBtn:hover:enabled {
+  border-color: #e6e8ec;
+  background: #f1f3f6;
+  color: #111315;
+}
+
+.ovMoreBtn .lucide {
+  width: 15px;
+  height: 15px;
+}
+
+.ovCardMenu {
+  position: absolute;
+  right: 0;
+  top: 28px;
+  z-index: 30;
+  min-width: 138px;
+  padding: 4px;
+  border-radius: 9px;
+  border: 1px solid #e6e8ec;
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(17, 19, 21, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ovCardMenu button {
+  width: 100%;
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #111315;
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+}
+
+.ovCardMenu button:hover:enabled {
+  background: #f6f7f9;
+}
+
+.ovCardMenu .lucide {
+  width: 13px;
+  height: 13px;
+  color: #64748b;
+}
+
+.ovCardBodyBtn {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 10px 18px 16px;
+  border: 0;
+  border-radius: 0 0 12px 12px;
+  background: transparent;
+  color: #111315;
+  text-align: left;
+  white-space: normal;
+}
+
+.ovCardBodyBtn:hover:enabled {
+  background: transparent;
+  color: #111315;
+}
+
+.ovCardDetail {
+  margin: 0;
+  font-size: 12.5px;
+  color: #424b56;
+  line-height: 1.45;
+  min-height: 18px;
+}
+
+.ovCardMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  font-size: 12.5px;
+}
+
+.ovCardState {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.ovCardState .lucide {
+  width: 13.5px;
+  height: 13.5px;
+}
+
+.ovCardState.completed {
+  color: #111315;
+}
+
+.ovCardState.running,
+.ovCardState.interrupted {
+  color: #e11d48;
+  font-weight: 600;
+}
+
+.ovCardPct {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #272d35;
+}
+
+.ovBarTrack {
+  width: 100%;
+  height: 5px;
+  border-radius: 99px;
+  background: #eceef1;
+  overflow: hidden;
+}
+
+.ovBarFill {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.35s ease;
+}
+
+.ovBarFill.completed {
+  background: #111315;
+}
+
+.ovBarFill.running,
+.ovBarFill.interrupted {
+  background: #e11d48;
+}
+
+.ovBarFill.pending,
+.ovBarFill.ignored {
+  background: #cbd5e1;
+}
+
+.ovCardFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.ovActionLink {
+  font-size: 12px;
+  font-weight: 600;
+  color: #111315;
+}
+
+.ovActionLink.bad {
+  color: #e11d48;
+}
+
+.ovCardArrow {
+  width: 16px;
+  height: 16px;
+  color: #94a3b8;
+  flex-shrink: 0;
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.ovCard:hover .ovCardArrow {
+  color: #111315;
+  transform: translateX(3px);
+}
+
+/* Bottom Unified Status Bar */
+.ovEnvBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #e6e8ec;
+  flex-wrap: wrap;
+}
+
+.ovLights {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ovTaskDigest {
+  font-size: 12.5px;
+  color: #111315;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ovTaskDigest b {
+  font-weight: 700;
+  margin: 0 2px;
+}
+
+.ovLight {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: #424b56;
+  white-space: nowrap;
+}
+
+.ovLight .lucide {
+  width: 14px;
+  height: 14px;
+  color: #64748b;
+}
+
+.ovLight.ok .lucide,
+.ovLight.ok .ovGlyphG {
+  color: #16a34a;
+}
+
+.ovLight.bad {
+  color: #e11d48;
+  font-weight: 600;
+}
+
+.ovLight.bad .lucide {
+  color: #e11d48;
+}
+
+.ovLight.warn {
+  color: #b45309;
+}
+
+.ovGlyphG {
+  font-style: normal;
+  font-weight: 800;
+  font-size: 13.5px;
+  line-height: 1;
+}
+
+.ovSep {
+  display: inline-block;
+  width: 1px;
+  height: 14px;
+  background: #e6e8ec;
+}
+
+.ovClock {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #111315;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 1360px) {
+  .ovStage {
+    grid-template-columns: minmax(210px, 280px) minmax(260px, 1fr) minmax(210px, 280px);
+    gap: 16px;
+  }
+  .ovCrownStage {
+    width: 340px;
+    height: 340px;
+  }
+  .ovCrownTarget {
+    transform: scale(0.81);
+  }
+}
+
+@media (max-width: 1180px) {
+  .ovWrap {
+    padding: 16px 18px 14px;
+  }
+  .ovStage {
+    grid-template-columns: minmax(195px, 1fr) minmax(230px, 270px) minmax(195px, 1fr);
+    gap: 12px;
+  }
+  .ovCrownStage {
+    width: 260px;
+    height: 260px;
+  }
+  .ovCrownTarget {
+    transform: scale(0.62);
+  }
+  .ovCounter strong {
+    font-size: 42px;
+  }
+  .ovCounter span {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 1020px) {
+  .ovStage {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .ovCenter {
+    grid-column: 1 / -1;
+    order: -1;
+    margin-bottom: 4px;
+  }
+  .ovCrownStage {
+    width: 300px;
+    height: 300px;
+  }
+  .ovCrownTarget {
+    transform: scale(0.71);
+  }
+}

@@ -1,0 +1,1106 @@
+/* Portable store profile + built-in Google authorization center (Light theme) */
+.card.settingsCard {
+  position: relative;
+  padding: 20px 22px;
+  overflow: hidden;
+  border-color: #e6e8ec;
+  background: #ffffff;
+}
+
+.settingsCard *,
+.authModal * {
+  min-width: 0;
+}
+
+.settingsCardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.settingsCard .settingsCardHead h2 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  color: #111315;
+  font-size: 16.5px;
+}
+
+.settingsCard .settingsCardHead h2 svg {
+  width: 18px;
+  height: 18px;
+  color: #111315;
+}
+
+.settingsTag {
+  padding: 3px 9px;
+  border: 1px solid #e6e8ec;
+  border-radius: 99px;
+  background: #f6f7f9;
+  color: #475569;
+  font: 11px var(--mono);
+  white-space: nowrap;
+}
+
+.settingsCard .settingsIntro {
+  margin: 8px 0 0;
+  color: #64748b;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.profileGroup {
+  margin-top: 14px;
+  padding-top: 13px;
+  border-top: 1px solid #e6e8ec;
+}
+
+.profileGroupHead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 9px;
+  color: #111315;
+  font: 600 12px var(--mono);
+  letter-spacing: 0.3px;
+}
+
+.profileGroupHead svg {
+  width: 14px;
+  height: 14px;
+  color: #424b56;
+}
+
+.profileRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 13px 16px;
+  align-items: end;
+}
+
+.profileCard label,
+.profileCard .cycleField > span {
+  display: block;
+  color: #424b56;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.profileCard input {
+  width: 100%;
+  height: 36px;
+  margin-top: 6px;
+  padding: 0 11px;
+  border-color: #d6dae0;
+  border-radius: 8px;
+  background: #fafafb;
+  color: #111315;
+  font: 12px var(--mono);
+}
+
+.profileCard input:focus {
+  border-color: #111315;
+  background: #ffffff;
+}
+
+.profileCard input::placeholder {
+  color: #94a3b8;
+  font-family: 'Segoe UI', 'Microsoft YaHei UI', sans-serif;
+  font-size: 11.5px;
+}
+
+.cycleField {
+  min-width: 0;
+}
+
+.cycleCapsules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.card.settingsCard .cycleCapsules button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid #d6dae0;
+  border-radius: 99px;
+  background: #ffffff;
+  color: #424b56;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.card.settingsCard .cycleCapsules button .lucide {
+  width: 13px;
+  height: 13px;
+}
+
+.card.settingsCard .cycleCapsules button[aria-pressed='true'] {
+  border-color: #111315;
+  background: #111315;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.profileCard .profileFields {
+  margin-top: 0;
+  gap: 11px 15px;
+}
+
+.profileCard .profileFields label:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.settingsSaveHint {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 13px;
+  padding: 8px 10px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  background: #fafafb;
+  color: #475569;
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+
+.settingsSaveHint svg {
+  width: 14px;
+  height: 14px;
+  color: #111315;
+  flex-shrink: 0;
+}
+
+/* Built-in Google auth */
+.authLamp {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 13px;
+  padding: 11px 13px;
+  border: 1px solid #e6e8ec;
+  border-radius: 10px;
+  background: #fafafb;
+}
+
+.authLampDot {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border: 1px solid #d6dae0;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.authLampDot i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+.authLampText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.authLampText b {
+  color: #111315;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.authLampText small {
+  color: #64748b;
+  font-size: 11.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.authLamp.ok {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+}
+
+.authLamp.ok .authLampDot {
+  border-color: #86efac;
+  background: #ffffff;
+}
+
+.authLamp.ok .authLampDot i {
+  background: #16a34a;
+}
+
+.authLamp.ok .authLampText b {
+  color: #166534;
+}
+
+.authLamp.warn {
+  border-color: #fde68a;
+  background: #fffbeb;
+}
+
+.authLamp.warn .authLampDot {
+  border-color: #fcd34d;
+  background: #ffffff;
+}
+
+.authLamp.warn .authLampDot i {
+  background: #d97706;
+}
+
+.authLamp.warn .authLampText b {
+  color: #92400e;
+}
+
+.authLamp.bad {
+  border-color: #fecdd3;
+  background: #fff0f3;
+}
+
+.authLamp.bad .authLampDot {
+  border-color: #fda4af;
+  background: #ffffff;
+}
+
+.authLamp.bad .authLampDot i {
+  background: #e11d48;
+}
+
+.authLamp.bad .authLampText b {
+  color: #be123c;
+}
+
+.card.settingsCard .authReload {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  flex-shrink: 0;
+  border: 1px solid #d6dae0;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #424b56;
+}
+
+.card.settingsCard .authReload .lucide {
+  width: 14px;
+  height: 14px;
+}
+
+.authActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.card.settingsCard .authActions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 8px;
+  font-size: 12.5px;
+}
+
+.card.settingsCard .authActions button .lucide {
+  width: 15px;
+  height: 15px;
+}
+
+.card.settingsCard .authActions button.primary {
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid #111315;
+  border-radius: 8px;
+  background: #111315;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.authWaiting {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 9px;
+  color: #475569;
+  font-size: 12px;
+}
+
+.authWaiting svg {
+  width: 14px;
+  height: 14px;
+}
+
+.authTestResult {
+  margin-top: 11px;
+  padding: 10px 12px;
+  border: 1px solid #bbf7d0;
+  border-radius: 9px;
+  background: #f0fdf4;
+}
+
+.authTestResult.bad {
+  border-color: #fecdd3;
+  background: #fff0f3;
+}
+
+.authTestHead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 7px;
+  color: #424b56;
+  font-size: 11.5px;
+}
+
+.storeProfileBar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.storePills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.storePills button {
+  height: 28px;
+  padding: 0 11px;
+  border: 1px solid #d6dae0;
+  border-radius: 99px;
+  background: #ffffff;
+  color: #424b56;
+  font-size: 12px;
+}
+
+.storePills button[aria-pressed='true'] {
+  border-color: #111315;
+  background: #111315;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.card.settingsCard .profileMiniBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 9px;
+  border: 1px solid #d6dae0;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #111315;
+  font-size: 11.5px;
+}
+
+.card.settingsCard .profileMiniBtn .lucide {
+  width: 13px;
+  height: 13px;
+}
+
+.card.settingsCard .profileMiniBtn.danger {
+  border-color: #fecdd3;
+  background: #fff0f3;
+  color: #be123c;
+}
+
+.card.settingsCard .bootstrapBtn {
+  margin-left: auto;
+  border-color: #111315;
+  background: #ffffff;
+  color: #111315;
+}
+
+.newStoreRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 9px 11px;
+  border: 1px solid #e6e8ec;
+  border-radius: 9px;
+  background: #fafafb;
+}
+
+.newStoreRow input {
+  flex: 1;
+  min-width: 160px;
+  height: 32px;
+}
+
+.storageModeRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.authTestHead svg {
+  width: 14px;
+  height: 14px;
+  color: #16a34a;
+}
+
+.authTestHead b {
+  color: #111315;
+  font-weight: 600;
+}
+
+.authTestHead span {
+  color: #64748b;
+  font-size: 10.5px;
+  margin-left: auto;
+}
+
+.authTestLights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.authTestLights > span {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 6px 8px;
+  border: 1px solid #e6e8ec;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #272d35;
+  font-size: 11.5px;
+}
+
+.authTestLights > span svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.authTestLights > span.ok {
+  border-color: #bbf7d0;
+  color: #166534;
+}
+
+.authTestLights > span.ok svg {
+  color: #16a34a;
+}
+
+.authTestLights > span.bad {
+  border-color: #fecdd3;
+  color: #be123c;
+}
+
+.authTestLights > span.bad svg {
+  color: #e11d48;
+}
+
+.authTestLights em {
+  flex-basis: 100%;
+  color: #be123c;
+  font-size: 10.5px;
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+
+.settingsCard .authFootnote {
+  margin: 10px 0 0;
+  color: #64748b;
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.vaultNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 11px;
+  padding: 10px 11px;
+  border: 1px solid #e6e8ec;
+  border-radius: 9px;
+  background: #fafafb;
+  color: #475569;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.vaultNote svg {
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+  color: #111315;
+  flex-shrink: 0;
+}
+
+.vaultNote b {
+  color: #111315;
+  font-family: var(--mono);
+  font-weight: 600;
+}
+
+/* Auth helper modal */
+.authModalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(17, 19, 21, 0.35);
+  backdrop-filter: blur(3px);
+}
+
+.authModal {
+  width: min(640px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+  padding: 22px 24px 20px;
+  border: 1px solid #e6e8ec;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 22px 64px rgba(17, 19, 21, 0.18);
+  color: #111315;
+}
+
+.authModalHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.authModalIcon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 1px solid #e6e8ec;
+  border-radius: 10px;
+  background: #f6f7f9;
+  color: #111315;
+}
+
+.authModalIcon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.authModalHead h2 {
+  margin: 0 0 3px;
+  color: #111315;
+  font-size: 17px;
+}
+
+.authModalHead p {
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.authModal button.authModalClose {
+  width: 28px;
+  height: 28px;
+  margin-left: auto;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.authModalClose svg {
+  width: 15px;
+  height: 15px;
+}
+
+.authModalNotice {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-top: 13px;
+  padding: 9px 10px;
+  border: 1px solid #e6e8ec;
+  border-radius: 8px;
+  background: #fafafb;
+  color: #424b56;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.authModalNotice svg {
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+  color: #111315;
+  flex-shrink: 0;
+}
+
+.authModalNotice b {
+  color: #111315;
+  font-family: var(--mono);
+  font-weight: 600;
+}
+
+.authUrlField {
+  margin-top: 12px;
+}
+
+.authUrlField > span,
+.authModal .authCallbackField {
+  display: block;
+  color: #424b56;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.authUrlBox {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 6px;
+}
+
+.authUrlBox code {
+  flex: 1 1 320px;
+  padding: 8px 10px;
+  border: 1px solid #e6e8ec;
+  border-radius: 8px;
+  background: #fafafb;
+  color: #111315;
+  font: 11px/1.6 var(--mono);
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  max-height: 92px;
+  overflow: auto;
+}
+
+.authModal .authUrlBox button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 11px;
+  border-color: #111315;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #111315;
+  font-size: 12px;
+}
+
+.authUrlBox button svg {
+  width: 14px;
+  height: 14px;
+}
+
+.authModal .authCallbackField {
+  margin-top: 12px;
+}
+
+.authCallbackRow {
+  display: flex;
+  gap: 7px;
+  margin-top: 6px;
+}
+
+.authCallbackRow input {
+  flex: 1 1 auto;
+  height: 36px;
+  padding: 0 10px;
+  border-color: #d6dae0;
+  background: #fafafb;
+  font: 11.5px var(--mono);
+}
+
+.authModal .authCallbackRow button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid #111315;
+  border-radius: 8px;
+  background: #111315;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.authCallbackRow button svg {
+  width: 14px;
+  height: 14px;
+}
+
+.authSubmitted {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  color: #15803d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.authSubmitted svg {
+  width: 14px;
+  height: 14px;
+}
+
+.authModalActions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 15px;
+}
+
+.authModal .authModalActions button {
+  height: 34px;
+  padding: 0 14px;
+  border-color: #fecdd3;
+  border-radius: 8px;
+  background: #fff0f3;
+  color: #be123c;
+  font-size: 12px;
+}
+
+@media (max-width: 1120px) {
+  .profileRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .profileCard .profileFields,
+  .authTestLights {
+    grid-template-columns: 1fr;
+  }
+  .profileCard .profileFields label:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+  .authCallbackRow {
+    flex-wrap: wrap;
+  }
+}
+
+.opsProfile textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  padding: 7px 10px;
+  margin-top: 6px;
+  border: 1px solid #d6dae0;
+  border-radius: 8px;
+  font: 12px/1.5 var(--mono);
+  color: #111315;
+  background: #fafafb;
+}
+
+.opsProfile .profileRow {
+  align-items: start;
+}
+
+.card.settingsCard .opsProfile .cycleCapsules button {
+  padding: 0 9px;
+}
+
+.pageTitle.settingsSticky {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  padding: 10px 0;
+  background: #ffffff;
+  box-shadow:
+    0 -22px 0 6px #ffffff,
+    0 1px 0 #e6e8ec;
+  gap: 14px;
+}
+
+.settingsSticky > span {
+  margin-left: auto;
+  color: #b45309;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.profileFields input[aria-invalid='true'] {
+  border-color: #e11d48;
+}
+
+.profileFields [role='alert'] {
+  color: #be123c;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Stage 1: Two-layer hard-separated Settings */
+.settingsDaysRow {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.card.settingsCard .settingsDaysRow button {
+  height: 36px;
+  padding: 0;
+  border-radius: 99px;
+  border: 1px solid #d6dae0;
+  background: #ffffff;
+  color: #272d35;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.card.settingsCard .settingsDaysRow button[aria-pressed='true'] {
+  border-color: #111315;
+  background: #111315;
+  color: #ffffff;
+}
+
+.settingsDaysMeta {
+  margin-top: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.leadPills {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.card.settingsCard .leadPills button {
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 99px;
+  border: 1px solid #d6dae0;
+  background: #ffffff;
+  color: #424b56;
+  font: 600 11px var(--mono);
+}
+
+.card.settingsCard .leadPills button[aria-pressed='true'] {
+  border-color: #111315;
+  background: #111315;
+  color: #ffffff;
+}
+
+.localDirField {
+  display: flex;
+  flex-direction: column;
+}
+
+.localDirHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #424b56;
+}
+
+.localDirRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.localDirRow input {
+  margin-top: 0;
+  flex: 1;
+}
+
+.localDirRow button {
+  height: 36px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.settingsStatusTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font: 500 11px var(--mono);
+  background: #f3f5f7;
+  color: #64748b;
+}
+
+.settingsStatusTag svg {
+  width: 12px;
+  height: 12px;
+}
+
+.settingsStatusTag.ok {
+  background: #ecfdf5;
+  color: #15803d;
+}
+
+.settingsStatusTag.warn {
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.settingsInlineRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.settingsInlineLeft {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #111315;
+}
+
+.settingsInlineLeft svg {
+  width: 15px;
+  height: 15px;
+  color: #424b56;
+}
+
+.passcodeEditor {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.passcodeEditor input {
+  margin-top: 0;
+  flex: 1;
+  min-width: 160px;
+}
+
+.settingsDataBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.settingsDataLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #111315;
+}
+
+.settingsDataLabel svg {
+  width: 15px;
+  height: 15px;
+}
+
+.settingsDataActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.advSection {
+  padding: 0 !important;
+}
+
+.advToggleBtn {
+  width: 100%;
+  padding: 16px 22px;
+  border: none;
+  border-radius: 0;
+  background: #ffffff;
+  color: #111315;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.advToggleBtn:hover {
+  background: #fafafb;
+}
+
+.advToggleLeft {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.advToggleLeft svg {
+  width: 17px;
+  height: 17px;
+}
+
+.advToggleHint {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.advBody {
+  padding: 0 22px 22px;
+  border-top: 1px solid #e6e8ec;
+}
+
+.advSubBlock {
+  margin-top: 14px;
+}
+
+.pkgCheckRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #272d35;
+}
+
+.pkgCheckRow input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}

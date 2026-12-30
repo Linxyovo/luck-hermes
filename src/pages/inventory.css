@@ -1,0 +1,707 @@
+/* Full-Auto Daily Inventory Workspace (Light Swiss-Industrial) */
+
+.ivPage {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ivGapShell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px;
+  border: 1px solid #e6e8ec;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.ivStatsRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ivStatCard {
+  padding: 12px 14px;
+  border: 1px solid #e6e8ec;
+  border-radius: 10px;
+  background: #fafafb;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ivStatCard span {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.ivStatCard strong {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111315;
+  font-variant-numeric: tabular-nums;
+}
+
+.isRed {
+  color: #e11d48 !important;
+}
+
+.ivGapBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border: 1px solid #e6e8ec;
+  border-radius: 10px;
+  background: #fafafb;
+}
+
+.ivGapBanner.hasGap {
+  border-left: 3px solid #e11d48;
+  background: #ffffff;
+}
+
+.ivGapInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ivGapInfo svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: #111315;
+}
+
+.ivGapInfo > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ivGapInfo b {
+  font-size: 13.5px;
+  color: #111315;
+}
+
+.ivGapInfo small {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.ivGapActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ivDayGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ivDayTile {
+  padding: 8px 6px;
+  border: 1px solid #e6e8ec;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #272d35;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+}
+
+.ivDayTile span {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ivDayTile em {
+  font-style: normal;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.ivDayTile em svg {
+  width: 11px;
+  height: 11px;
+}
+
+.ivDayTile.synced em {
+  color: #15803d;
+}
+
+.ivDayTile.missing {
+  border-color: #fecdd3;
+  background: #fff8f9;
+}
+
+.ivDayTile.missing em {
+  color: #e11d48;
+  font-weight: 600;
+}
+
+.ivDayTile.skipped em {
+  color: #94a3b8;
+}
+
+.ivDayTile.active {
+  border-color: #111315;
+  background: #111315;
+  color: #ffffff;
+}
+
+.ivDayTile.active em {
+  color: #e2e8f0;
+}
+
+.ivBatchSummary {
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid #e6e8ec;
+  background: #fafafb;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #272d35;
+}
+
+.ivBatchChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ivBatchChip {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  border: 1px solid #e6e8ec;
+  background: #ffffff;
+}
+
+.ivBatchChip.succeeded {
+  border-color: #bbf7d0;
+  color: #15803d;
+}
+
+.ivBatchChip.skipped {
+  color: #64748b;
+}
+
+.ivBatchChip.failed {
+  border-color: #fda4af;
+  color: #be123c;
+}
+
+.ivRangeFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+
+@media (max-width: 1120px) {
+  .ivStatsRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Unified Loss & StopSale Workspace (01-Loss-2880x1620 alignment) */
+.lossWorkspace {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lossHeadBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.lossHeadTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.lossHeadTitle h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #111315;
+  letter-spacing: -0.02em;
+}
+
+.lossSettleTag {
+  font-size: 13px;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+.lossKpiGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.lossKpiCard {
+  padding: 16px 18px;
+  border: 1px solid #e6e8ec;
+  border-radius: 12px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lossKpiCard span {
+  font-size: 12.5px;
+  color: #64748b;
+}
+
+.lossKpiRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lossKpiRow strong {
+  font-size: 24px;
+  line-height: 1.1;
+  font-weight: 700;
+  color: #111315;
+  font-variant-numeric: tabular-nums;
+}
+
+.lossKpiSpark {
+  width: 68px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.lossDotMeter {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.lossDotMeter i {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: #e6e8ec;
+}
+
+.lossDotMeter i.on {
+  background: #111315;
+}
+
+.lossTimelineCard {
+  padding: 16px 18px;
+  border: 1px solid #e6e8ec;
+  border-radius: 12px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lossTimelineHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lossTimelineHead b {
+  font-size: 14px;
+  color: #111315;
+}
+
+.lossLegend {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.lossLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.lossLegend svg {
+  width: 12px;
+  height: 12px;
+}
+
+.lossLegend .warn {
+  color: #e11d48;
+}
+
+.lossDayStrip {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.lossGapFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: #fafafb;
+  border: 1px solid #eceef1;
+}
+
+.lossGapHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: #272d35;
+}
+
+.lossGapHint svg {
+  width: 14px;
+  height: 14px;
+  color: #e11d48;
+}
+
+.lossGapHint small {
+  color: #64748b;
+  margin-left: 4px;
+}
+
+.lossGapAction {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #111315;
+}
+
+.lossBizGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.lossBizCard {
+  padding: 15px 16px;
+  border: 1px solid #e6e8ec;
+  border-radius: 12px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lossBizTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.lossBizTop svg {
+  width: 15px;
+  height: 15px;
+  color: #94a3b8;
+}
+
+.lossBizCard strong {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #111315;
+}
+
+.lossBizCard small {
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* 3-column execution status bar with flowing buffer shimmer */
+.lossExecBar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1.45fr);
+  gap: 12px;
+}
+
+.lossExecCell {
+  position: relative;
+  overflow: hidden;
+  padding: 14px 16px;
+  border: 1px solid #e6e8ec;
+  border-radius: 12px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lossExecLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.lossExecLabel svg {
+  width: 13.5px;
+  height: 13.5px;
+}
+
+.lossExecVal {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.lossExecVal.spread {
+  justify-content: space-between;
+}
+
+.lossExecVal strong {
+  font-size: 14px;
+  font-weight: 650;
+  color: #111315;
+}
+
+.lossExecVal small {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.lossStatusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #94a3b8;
+  flex-shrink: 0;
+}
+
+.lossStatusDot.ok {
+  background: #16a34a;
+}
+
+.lossStatusDot.failed {
+  background: #e11d48;
+}
+
+.lossStatusDot.running {
+  background: #e11d48;
+  animation: lossPulseDot 1.2s ease-in-out infinite;
+}
+
+@keyframes lossPulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.85); }
+}
+
+.lossShimmerRail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #111315 0%, #e11d48 45%, #111315 100%);
+  background-size: 200% 100%;
+  animation: lossRailFlow 1.4s linear infinite;
+}
+
+@keyframes lossRailFlow {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+.lossProgressText {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #111315;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lossProgressText.shimmer {
+  background: linear-gradient(90deg, #111315 0%, #64748b 50%, #111315 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: lossRailFlow 1.8s linear infinite;
+}
+
+.lossThinSpin {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  animation: lossSpin 0.85s linear infinite;
+}
+
+@keyframes lossSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Collapsed 1-line execution log bar */
+.lossLogBar {
+  border: 1px solid #e6e8ec;
+  border-radius: 12px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.lossLogSummary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  flex-wrap: wrap;
+}
+
+.lossLogToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  color: #111315;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0;
+  height: auto;
+}
+
+.lossLogToggle svg {
+  width: 15px;
+  height: 15px;
+  color: #64748b;
+}
+
+.lossLogActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lossLogBody {
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 10px 14px;
+  border-top: 1px solid #eceef1;
+  background: #fafafb;
+  font-family: var(--mono);
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lossLogLine {
+  display: flex;
+  gap: 10px;
+  color: #272d35;
+}
+
+.lossLogLine.err {
+  color: #e11d48;
+  font-weight: 600;
+}
+
+.lossLogLine.ok {
+  color: #15803d;
+}
+
+.lossLogMuted {
+  color: #94a3b8;
+}
+
+/* Collapsed legacy Google Sheets sync bar */
+.lossLegacyFold {
+  border: 1px solid #e6e8ec;
+  border-radius: 12px;
+  background: #fafafb;
+  overflow: hidden;
+}
+
+.lossLegacyToggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border: 0;
+  background: transparent;
+  color: #64748b;
+  font-size: 12.5px;
+  font-weight: 600;
+  height: auto;
+}
+
+.lossLegacyToggle > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.lossLegacyBody {
+  padding: 14px;
+  border-top: 1px solid #e6e8ec;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (max-width: 1180px) {
+  .lossKpiGrid,
+  .lossBizGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lossDayStrip {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  .lossExecBar {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lossStatusDot.running,
+  .lossShimmerRail,
+  .lossProgressText.shimmer,
+  .lossThinSpin {
+    animation: none;
+  }
+  .lossProgressText.shimmer {
+    background: none;
+    color: #111315;
+  }
+}

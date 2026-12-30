@@ -1,0 +1,41 @@
+.crownPulseCore {
+  position: relative;
+  width: var(--crown-outer, 420px);
+  height: var(--crown-outer, 420px);
+  display: grid;
+  place-items: center;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.crownPulseCore.variant-dashboard {
+  cursor: pointer;
+}
+
+.crownPulseCore.variant-lock,
+.crownPulseCore.variant-onboarding {
+  pointer-events: none;
+}
+
+.crownPlate,
+.crownFx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.crownWire {
+  position: relative;
+  z-index: 1;
+  width: var(--crown-body, 320px);
+  height: var(--crown-body, 320px);
+  display: block;
+  pointer-events: none;
+}
+
+.crownFx {
+  z-index: 2;
+}

@@ -1,0 +1,572 @@
+/* Plan A Single-Screen Onboarding + Minimalist Light Unlock + FLIP Motion */
+
+.onbShell {
+  min-height: 100vh;
+  background: #ffffff;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.onbOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(17, 19, 21, 0.32);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.onbSplit {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(340px, 46%) minmax(420px, 54%);
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+.onbSplit.modal {
+  min-height: 0;
+  width: min(920px, 94vw);
+  border-radius: 16px;
+  border: 1px solid #e6e8ec;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(17, 19, 21, 0.16);
+}
+
+.onbLeft {
+  background: #f6f7f9;
+  border-right: 1px solid #e6e8ec;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  min-width: 0;
+}
+
+.onbBrand {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #111315;
+}
+
+.onbCrownStage {
+  width: min(300px, 100%);
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.onbCrownStage .crownPulseCore {
+  transform: scale(0.84);
+  transform-origin: center center;
+}
+
+.onbEnvFoot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.onbEnvPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid #e6e8ec;
+  background: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  color: #424b56;
+}
+
+.onbEnvPill svg {
+  width: 13px;
+  height: 13px;
+  color: #111315;
+}
+
+.onbEnvPill i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+.onbEnvPill.ok i {
+  background: #16a34a;
+}
+
+.onbEnvPill.bad {
+  border-color: #fda4af;
+  color: #be123c;
+  background: #fff1f2;
+}
+
+.onbEnvPill.bad i {
+  background: #e11d48;
+}
+
+.onbRight {
+  background: #ffffff;
+  padding: 40px clamp(28px, 5vw, 60px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  transition: opacity 210ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.onbRight.fading {
+  opacity: 0;
+}
+
+.onbForm {
+  width: min(440px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.onbFormHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.onbFormHead > div {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.onbFormHead h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #111315;
+}
+
+.onbTimeTag {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #f6f7f9;
+  border: 1px solid #e6e8ec;
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.onbField {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.onbLabel {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #272d35;
+}
+
+.onbField input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #d6dae0;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #111315;
+  font-size: 13.5px;
+  transition: border-color 140ms ease;
+}
+
+.onbField input:focus {
+  outline: none;
+  border-color: #111315;
+}
+
+.onbDaysRow {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.onbDayBtn {
+  height: 36px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid #e6e8ec;
+  background: #ffffff;
+  color: #272d35;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.onbDayBtn.active {
+  background: #111315;
+  border-color: #111315;
+  color: #ffffff;
+}
+
+.onbDerived {
+  font-size: 12px;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+.onbDirRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.onbDirRow input {
+  flex: 1;
+  min-width: 0;
+  background: #fafafb;
+  color: #424b56;
+  font-size: 12.5px;
+}
+
+.onbDirRow button {
+  height: 40px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.onbPassWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.onbPassWrap input {
+  padding-right: 40px;
+}
+
+.onbPassWrap button {
+  position: absolute;
+  right: 4px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.onbError {
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid #fda4af;
+  background: #fff1f2;
+  color: #be123c;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.onbSubmit {
+  width: 100%;
+  height: 44px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.onbImportLink {
+  align-self: center;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 12.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.onbImportLink:hover {
+  color: #111315;
+}
+
+.onbImportLink svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Modal dialog inside onboarding / settings */
+.onbDialog::backdrop {
+  background: rgba(17, 19, 21, 0.35);
+  backdrop-filter: blur(3px);
+}
+
+.onbDialog {
+  margin: auto;
+  width: min(440px, 92vw);
+  padding: 22px;
+  border-radius: 14px;
+  border: 1px solid #e6e8ec;
+  background: #ffffff;
+  color: #111315;
+  box-shadow: 0 20px 60px rgba(17, 19, 21, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.onbDialogHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.onbDialogHead h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.onbDialogActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Minimalist Light Unlock Screen */
+.unlockShell {
+  min-height: 100vh;
+  background: #ffffff;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.unlockTop {
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.unlockCenter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 8px 24px 28px;
+  transition: opacity 330ms cubic-bezier(0.5, 0, 1, 1);
+}
+
+.unlockCenter.unlockingFade {
+  opacity: 0;
+}
+
+.unlockCrownWrap {
+  width: 342px;
+  height: 342px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.unlockStoreName {
+  margin: -10px 0 2px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #111315;
+}
+
+.unlockLockReason {
+  margin: 0;
+  max-width: 380px;
+  text-align: center;
+  font-size: 12.5px;
+  color: #be123c;
+}
+
+.unlockForm {
+  width: min(368px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.unlockPassBox {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.unlockPassIcon {
+  position: absolute;
+  left: 15px;
+  width: 16px;
+  height: 16px;
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+.unlockPassBox input {
+  width: 100%;
+  height: 50px;
+  padding: 0 44px 0 40px;
+  border: 1px solid #e6e8ec;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #111315;
+  font-size: 14.5px;
+  transition: border-color 140ms ease;
+}
+
+.unlockPassBox input:focus {
+  outline: none;
+  border-color: #111315;
+}
+
+.unlockPassBox.invalid input {
+  border-color: #e11d48;
+}
+
+.unlockPassBox button {
+  position: absolute;
+  right: 8px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes hermesPassShake {
+  0% { transform: translateX(0); }
+  20% { transform: translateX(-3px); }
+  40% { transform: translateX(3px); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(1px); }
+  100% { transform: translateX(0); }
+}
+
+.unlockPassBox.shake {
+  animation: hermesPassShake 240ms ease-in-out 1;
+}
+
+.unlockError {
+  font-size: 12px;
+  color: #e11d48;
+  text-align: center;
+}
+
+.unlockBtn {
+  width: 100%;
+  height: 50px;
+  border-radius: 11px;
+  font-size: 14.5px;
+  font-weight: 600;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.unlockBtn.mutedReady {
+  background: #f1f3f6;
+  border-color: #e6e8ec;
+  color: #94a3b8;
+}
+
+.unlockFoot {
+  padding: 14px 28px;
+  border-top: 1px solid #e6e8ec;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.unlockStatusGroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* FLIP Shared-Element Transition Overlay (Onboarding -> Dashboard) */
+.flipCrownOverlay {
+  position: fixed;
+  z-index: 90;
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.flipCrownOverlay .crownPulseCore {
+  width: 100%;
+  height: 100%;
+}
+
+.ovCrownTarget {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 120ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unlockPassBox.shake {
+    animation: none;
+  }
+  .onbRight {
+    transition: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .onbSplit {
+    grid-template-columns: 1fr;
+  }
+  .onbLeft {
+    border-right: none;
+    border-bottom: 1px solid #e6e8ec;
+    padding: 20px;
+  }
+  .onbCrownStage {
+    width: 180px;
+  }
+}

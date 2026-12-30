@@ -1,0 +1,657 @@
+.ops {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  color: #111315;
+}
+
+.ops * {
+  min-width: 0;
+}
+
+.opLine,
+.opTools label,
+.opTags,
+.opExtras,
+.opButtons,
+.opTarget,
+.opCounts,
+.opDialog p,
+.opFlags {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.opLine {
+  justify-content: space-between;
+}
+
+.opTitle h1 {
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: #111315;
+}
+
+.opStepHead {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.opStepBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: #111315;
+  border: 1px solid #111315;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.opStepBadge.secondary {
+  background: #f1f3f6;
+  border-color: #d6dae0;
+  color: #424b56;
+}
+
+.opOptPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: #f6f7f9;
+  border: 1px solid #e6e8ec;
+  color: #64748b;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.ops .opHint {
+  margin: 8px 0 0;
+  color: #64748b;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.opProfileTags span {
+  background: #f1f3f6;
+  color: #424b56;
+  font-size: 11px;
+  padding: 3px 8px;
+}
+
+.opCopyPrompt {
+  border-color: #111315;
+  background: #ffffff;
+  color: #111315;
+}
+
+.opOptional.compact {
+  padding: 16px 20px;
+}
+
+.opOptional.compact .opPaste {
+  margin-top: 11px;
+}
+
+.opOptional .opSend {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #e6e8ec;
+}
+
+.opOptional .opSend .opButtons {
+  margin-top: 0;
+  border-top: 0;
+  padding-top: 0;
+}
+
+.opCalTarget {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #111315;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.opCalTarget svg {
+  width: 16px;
+  height: 16px;
+  color: #111315;
+}
+
+.opCalTarget small {
+  margin: 0;
+  color: #64748b;
+  font-family: var(--mono);
+}
+
+.opCalStatus {
+  padding: 0 4px !important;
+  min-height: 28px !important;
+  font-size: 11.5px !important;
+  color: #475569 !important;
+}
+
+.opCalStatus svg {
+  width: 13px;
+  height: 13px;
+}
+
+.opBox {
+  padding: 18px 20px;
+  border: 1px solid #e6e8ec;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.opBox h2 {
+  font-size: 16px;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin: 0;
+  color: #111315;
+}
+
+.opBox h2 svg,
+.opResult > svg,
+.opTarget > svg {
+  color: #111315;
+  width: 19px;
+  height: 19px;
+}
+
+.opBox button {
+  font-size: 12.5px;
+  padding: 0 13px;
+  min-height: 35px;
+  height: auto;
+  white-space: normal;
+  line-height: 1.5;
+  gap: 7px;
+}
+
+.opBox .primary {
+  padding: 0 18px;
+  min-height: 38px;
+  font-size: 13px;
+}
+
+.opPill,
+.opTags span,
+.opFlags span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 6px;
+  background: #f1f3f6;
+  color: #424b56;
+  padding: 4px 9px;
+  font-size: 11.5px;
+}
+
+.opPill {
+  background: #fafafb;
+  border: 1px solid #e6e8ec;
+  border-radius: 20px;
+  padding: 5px 12px;
+  color: #272d35;
+}
+
+.opOn,
+.opOff,
+.opWait {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  border-radius: 50%;
+  background: #16a34a;
+}
+
+.opOff {
+  background: #e11d48;
+}
+
+.opWait {
+  background: #d97706;
+}
+
+.opTools,
+.opPaste,
+.opButtons {
+  margin-top: 14px;
+}
+
+.opTools {
+  justify-content: flex-start;
+  gap: 14px;
+  color: #424b56;
+}
+
+.opTools label input {
+  width: 155px;
+  margin: 0;
+}
+
+.opTools .primary {
+  margin-left: auto;
+}
+
+.opTools .opToggle {
+  background: none;
+  border: none;
+  color: #424b56;
+  padding: 0;
+}
+
+.opToggle i {
+  width: 30px;
+  height: 17px;
+  border-radius: 20px;
+  background: #cbd5e1;
+  padding: 3px;
+  display: block;
+}
+
+.opToggle i:after {
+  content: '';
+  display: block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.opToggle[aria-checked='true'] i {
+  background: #111315;
+}
+
+.opToggle[aria-checked='true'] i:after {
+  background: #ffffff;
+  transform: translateX(13px);
+}
+
+.opBox input:not([type='checkbox']),
+.opBox textarea {
+  font: 13px/1.6 var(--mono);
+  padding: 7px 10px;
+  border: 1px solid #d6dae0;
+  background: #fafafb;
+  border-radius: 7px;
+  outline: none;
+  color: #111315;
+}
+
+.opBox textarea {
+  font-family: inherit;
+  resize: vertical;
+}
+
+.opBox textarea:focus,
+.opBox input:focus {
+  border-color: #111315;
+  background: #ffffff;
+}
+
+.opBox p,
+.opFile small,
+.opBox small {
+  font-weight: 400;
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 10px;
+  line-height: 1.65;
+}
+
+.opBox h2 small {
+  margin: 0;
+  font-family: var(--mono);
+}
+
+.opResult {
+  padding: 13px 14px;
+  border: 1px solid #bbf7d0;
+  background: #f0fdf4;
+  border-radius: 10px;
+  margin-top: 14px;
+}
+
+.opConflict {
+  padding: 13px 14px;
+  border: 1px solid #fecdd3;
+  background: #fff1f2;
+  border-radius: 10px;
+  margin-top: 14px;
+}
+
+.opConflict > svg {
+  width: 24px;
+  height: 24px;
+  color: #e11d48;
+  flex-shrink: 0;
+}
+
+.opResultActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.opDangerBtn {
+  border-color: #fda4af;
+  color: #be123c;
+  background: #ffffff;
+}
+
+.opCalHint {
+  margin: 8px 0 0;
+  padding: 8px 11px;
+  border: 1px solid #fde68a;
+  background: #fffbeb;
+  color: #92400e;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.opResult > svg {
+  width: 26px;
+  height: 26px;
+  color: #16a34a;
+}
+
+.opFile {
+  flex: 1 1 240px;
+}
+
+.opFile strong {
+  color: #111315;
+  font: 600 13.5px var(--mono);
+}
+
+.opFile span {
+  color: #15803d;
+  font-size: 11px;
+  font-weight: 600;
+  margin-left: 12px;
+}
+
+.opFile small,
+.opTarget small {
+  display: block;
+  font: 12px/1.6 var(--mono);
+  margin-top: 4px;
+  color: #475569;
+}
+
+.opExtras {
+  margin-top: 14px;
+  gap: 8px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.opExtras button {
+  min-height: 27px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  padding: 3px 11px;
+}
+
+.opExtras button[aria-pressed='true'] {
+  color: #ffffff;
+  background: #111315;
+  border-color: #111315;
+}
+
+.opPaste textarea {
+  flex: 1;
+  max-height: 150px;
+}
+
+.opPaste button {
+  color: #111315;
+  border-color: #111315;
+  background: #ffffff;
+}
+
+.opEmpty {
+  margin-top: 14px;
+  padding: 32px 6px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  justify-content: center;
+  border: 1px dashed #cbd5e1;
+  color: #64748b;
+  border-radius: 9px;
+  background: #fafafb;
+}
+
+.opTable {
+  margin-top: 15px;
+  border-radius: 9px;
+  border: 1px solid #e6e8ec;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.opRow {
+  padding: 8px 12px;
+  display: grid;
+  grid-template-columns: 24px 131px 100px minmax(152px, 1.65fr) minmax(110px, 1fr) minmax(133px, 0.8fr);
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid #f1f3f6;
+}
+
+.opHead {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  background: #fafafb;
+  border: 0;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.opRow span:not(:first-child) {
+  padding-left: 5px;
+}
+
+.ops .opRow textarea,
+.ops .opRow input:not([type='checkbox']) {
+  field-sizing: content;
+  resize: none;
+  width: 100%;
+  padding: 5px 4px;
+  border-color: transparent;
+  background: transparent;
+  height: auto;
+  min-height: 32px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #111315;
+}
+
+.ops .opRow :is(textarea, input:not([type='checkbox'])):is(:hover, :focus) {
+  border-color: #cbd5e1;
+  background: #fafafb;
+}
+
+.opRow input[type='checkbox'] {
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  accent-color: #111315;
+  cursor: pointer;
+}
+
+.opFlags span {
+  padding: 3px 7px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ops .opPass {
+  color: #15803d;
+  background: transparent;
+  gap: 3px;
+}
+
+.ops .opPass svg {
+  width: 13px;
+}
+
+.ops .opWarn {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.ops .opStop {
+  background: #fff0f3;
+  color: #be123c;
+}
+
+.ops .opFailure {
+  color: #be123c;
+}
+
+.opBlocked {
+  background: #fff8f9;
+}
+
+.ops .opChange {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.opButtons {
+  justify-content: flex-end;
+}
+
+.opSend .opButtons {
+  border-top: 1px solid #e6e8ec;
+  padding-top: 14px;
+}
+
+.opSend button.quiet {
+  color: #424b56;
+  padding: 0;
+}
+
+.opSend button.quiet svg {
+  width: 13px;
+}
+
+.opDialog::backdrop {
+  background: rgba(17, 19, 21, 0.35);
+  backdrop-filter: blur(3px);
+}
+
+.opDialog {
+  margin: auto;
+  color: #111315;
+  background: #ffffff;
+  width: min(450px, 92vw);
+  padding: 24px;
+  border: 1px solid #e6e8ec;
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(17, 19, 21, 0.16);
+  max-height: 92vh;
+  overflow: auto;
+}
+
+.opDialog h2 {
+  font-size: 18px;
+}
+
+.opTarget {
+  margin: 18px 0 14px;
+  background: #fafafb;
+  border: 1px solid #e6e8ec;
+  border-radius: 10px;
+  color: #111315;
+  padding: 13px;
+  font-weight: 600;
+}
+
+.opTarget > div {
+  flex: 1;
+}
+
+.opCounts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  font-size: 12px;
+  color: #64748b;
+}
+
+.opCounts div {
+  background: #f6f7f9;
+  padding: 11px;
+  border-radius: 9px;
+}
+
+.opCounts strong {
+  display: block;
+  font: 700 18px var(--mono);
+  color: #111315;
+  margin-top: 5px;
+}
+
+.opCounts div:nth-child(2) strong {
+  color: #e11d48;
+}
+
+.opCounts div:last-child strong {
+  color: #b45309;
+}
+
+.opProgress {
+  margin-top: 12px;
+  color: #111315;
+}
+
+.opProgress div {
+  height: 4px;
+  background: #eceef1;
+  margin-top: 7px;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.opProgress i {
+  display: block;
+  height: 100%;
+  background: #111315;
+}
+
+@media (max-width: 1180px) {
+  .opBox {
+    padding: 15px;
+  }
+  .opBox button {
+    padding: 0 9px;
+    font-size: 12px;
+  }
+  .opRow {
+    grid-template-columns: 20px 125px 95px minmax(145px, 1.5fr) minmax(85px, 1fr) 133px;
+    gap: 4px;
+    padding-inline: 8px;
+  }
+  .opFile {
+    flex-basis: 215px;
+  }
+}
